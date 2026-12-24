@@ -1,0 +1,24 @@
+{% extends 'roadmap/base.html' %}
+{% block content %}
+<section class="page-hero shell compact">
+  <div class="signal"><span></span> {{ question_count }} questions · Model answers</div>
+  <h1>Practise the questions<br><span>interviewers ask.</span></h1>
+  <p>Say your answer out loud first, then open the model answer and compare. Short, precise answers beat long ones.</p>
+</section>
+<nav class="page-tabs shell" aria-label="Categories">
+  {% for category in categories %}<a href="#{{ category.slug }}">{{ category.name }}</a>{% endfor %}
+</nav>
+<section class="interview shell">
+  {% for category in categories %}
+  <div class="interview-group" id="{{ category.slug }}">
+    <h2>{{ category.name }}</h2>
+    {% for question in category.questions %}
+    <details class="question" id="{{ question.id }}">
+      <summary><span>{{ question.question }}</span><b aria-hidden="true">+</b></summary>
+      <p>{{ question.answer }}</p>
+    </details>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

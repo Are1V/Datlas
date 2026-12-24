@@ -1,0 +1,60 @@
+{% extends 'roadmap/base.html' %}
+{% load static %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'roadmap/vendor/katex/katex.min.css' %}">
+  <script defer src="{% static 'roadmap/vendor/katex/katex.min.js' %}"></script>
+  <script defer src="{% static 'roadmap/vendor/katex/auto-render.min.js' %}"></script>
+{% endblock %}
+{% block content %}
+<section class="page-hero shell compact">
+  <div class="signal"><span></span> Math · Worked examples · Code</div>
+  <h1>Understand the ideas<br><span>behind the tools.</span></h1>
+  <p>{{ guide_count }} in-depth guides for the concepts that come up everywhere. Each one has the intuition, the math, a worked example, code from scratch and with a library, common mistakes, and exercises.</p>
+</section>
+
+<nav class="page-tabs shell" aria-label="On this page">
+  <a href="#guides">Guides</a><a href="#cheat-sheets">Cheat sheets</a><a href="#resources">Resources</a>
+</nav>
+
+<section class="library shell" id="guides" aria-label="Guides" data-math>
+  {% for group in chapters %}
+  <div class="library-group">
+    <a class="library-chapter" href="{% url 'roadmap:chapter' group.phase.id %}"><span>{{ group.phase.chapter }}</span>{{ group.phase.title }}</a>
+    <div class="guide-grid">
+      {% for guide in group.guides %}
+      <a class="guide-card" href="{% url 'roadmap:guide' guide.slug %}">
+        <small>About {{ guide.hours }} h</small>
+        <h2>{{ guide.title }}</h2>
+        <p>{{ guide.description }}</p>
+        <b>Read guide →</b>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="sheets shell" id="cheat-sheets" aria-labelledby="sheets-title">
+  <div class="section-head"><div><span class="kicker">CHEAT SHEETS</span><h2 id="sheets-title">The essentials on one card.</h2></div></div>
+  <div class="sheet-grid">
+    {% for sheet in sheets %}
+    <article class="sheet" id="sheet-{{ sheet.id }}">
+      <h3>{{ sheet.title }}</h3>
+      <p class="sheet-principle">{{ sheet.principle }}</p>
+      <pre><code>{{ sheet.code }}</code></pre>
+      <ul>{% for note in sheet.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="resources shell" id="resources" aria-labelledby="resources-title">
+  <div class="section-head"><div><span class="kicker">RESOURCES</span><h2 id="resources-title">Free references worth keeping open.</h2></div></div>
+  {% for group in resource_groups %}
+  <div class="resource-group">
+    <h3>{{ group.name }}</h3>
+    <ul class="link-list">{% for item in group.items %}<li><a href="{{ item.url }}" target="_blank" rel="noreferrer"><strong>{{ item.title }}</strong><span>{{ item.provider }}</span><b>↗</b></a></li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

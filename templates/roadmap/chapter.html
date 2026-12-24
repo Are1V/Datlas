@@ -1,22 +1,50 @@
 {% extends 'roadmap/base.html' %}
-{% block title %}{{ phase.title }}{% endblock %}
 {% block content %}
 <section class="chapter-hero shell">
   <a class="back" href="{% url 'roadmap:roadmap' %}">← All chapters</a>
-  <div class="chapter-label"><span>{{ phase.chapter }}</span><small>CHAPTER · {{ phase.topics|length }} TOPICS</small></div>
+  <div class="chapter-label"><span>{{ phase.chapter }}</span><small>CHAPTER · {{ phase.topics|length }} TOPICS · {{ phase.level|upper }}</small></div>
   <h1>{{ phase.title }}</h1>
   <p>{{ phase.description }}</p>
+  {% if phase.prerequisite_phases %}
+  <p class="chapter-after">Start after
+    {% for item in phase.prerequisite_phases %}<a href="{% url 'roadmap:chapter' item.id %}"><span>{{ item.chapter }}</span>{{ item.title }}</a>{% endfor %}
+  </p>
+  {% endif %}
   <div class="chapter-progress" data-chapter-progress data-chapter-id="chapter:{{ phase.id }}" data-topic-total="{{ phase.topics|length }}">
-    <div><strong data-chapter-progress-text>0 of {{ phase.topics|length }} videos watched</strong><span>Each lesson is recorded when you open its video</span></div>
+    <div><strong data-chapter-progress-text>0 of {{ phase.topics|length }} topics done</strong><span>Opening a lesson marks it done. Tap a circle to change it.</span></div>
     <div class="progress-track"><span data-chapter-progress-bar></span></div>
     <span class="chapter-state" data-chapter-state><span>○</span>In progress</span>
   </div>
 </section>
-<section class="topic-list shell">
+
+{% if phase.intuition or phase.mistake or phase.exercise %}
+<section class="chapter-brief shell" aria-label="Chapter essentials">
+  {% if phase.intuition %}<div><h2>Key idea</h2><p>{{ phase.intuition }}</p></div>{% endif %}
+  {% if phase.mistake %}<div><h2>Common mistake</h2><p>{{ phase.mistake }}</p></div>{% endif %}
+  {% if phase.exercise %}<div><h2>Try this</h2><p>{{ phase.exercise }}</p></div>{% endif %}
+</section>
+{% endif %}
+
+<section class="topic-list shell" aria-label="Topics">
   {% for topic in phase.topics %}
   <article class="topic-row" id="{{ topic.id }}">
-    <div class="topic-marker"><span class="topic-watch-status" data-topic-id="topic:{{ topic.id }}" aria-label="{{ topic.title }} not watched"><span>✓</span></span><span class="topic-index">{{ forloop.counter|stringformat:'02d' }}</span></div>
-    <div class="topic-copy"><h2>{{ topic.title }}</h2><p>{{ topic.summary }}</p></div>
+    <div class="topic-marker"><button type="button" class="topic-watch-status" data-topic-id="topic:{{ topic.id }}" aria-pressed="false" aria-label="Mark {{ topic.title }} as done"><span>✓</span></button><span class="topic-index">{{ forloop.counter|stringformat:'02d' }}</span></div>
+    <div class="topic-copy">
+      <h2>{{ topic.title }}{% if topic.kind_label %}<span class="topic-kind">{{ topic.kind_label }}</span>{% endif %}</h2>
+      <p>{{ topic.summary }}</p>
+      {% if topic.why or topic.practice or topic.prerequisite_topics or topic.project or topic.guide %}
+      <details class="topic-more">
+        <summary>Practice and context</summary>
+        <dl>
+          {% if topic.why %}<div><dt>Why it matters</dt><dd>{{ topic.why }}</dd></div>{% endif %}
+          {% if topic.practice %}<div><dt>Practice</dt><dd>{{ topic.practice }}</dd></div>{% endif %}
+          {% if topic.prerequisite_topics %}<div><dt>Learn first</dt><dd>{% for item in topic.prerequisite_topics %}<a href="{% if item.phase_id != phase.id %}{% url 'roadmap:chapter' item.phase_id %}{% endif %}#{{ item.id }}">{{ item.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+          {% if topic.project %}<div><dt>Use it in</dt><dd><a href="{% url 'roadmap:project' topic.project.id %}">{{ topic.project.title }}</a></dd></div>{% endif %}
+          {% if topic.guide %}<div><dt>Go deeper</dt><dd><a href="{% url 'roadmap:guide' topic.guide.slug %}">{{ topic.guide.title }}</a> · guide with math and code</dd></div>{% endif %}
+        </dl>
+      </details>
+      {% endif %}
+    </div>
     {% if topic.video_url %}
     <a class="watch" data-watch-topic="topic:{{ topic.id }}" href="{{ topic.video_url }}" target="_blank" rel="noreferrer" aria-label="Watch {{ topic.title }} lesson">
       <span class="play">▶</span><span><small data-watch-label>WATCH LESSON</small>{{ topic.video.channel }}</span><b>↗</b>
@@ -25,6 +53,30 @@
   </article>
   {% endfor %}
 </section>
+
+{% if phase.guides or phase.projects or phase.resources %}
+<section class="chapter-extras shell" aria-label="Go further">
+  {% if phase.guides %}
+  <div>
+    <h2>In-depth guides</h2>
+    <ul class="link-list">{% for guide in phase.guides %}<li><a href="{% url 'roadmap:guide' guide.slug %}"><strong>{{ guide.title }}</strong><span>About {{ guide.hours }} h · math, example and code</span><b>→</b></a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if phase.projects %}
+  <div>
+    <h2>Projects that use this chapter</h2>
+    <ul class="link-list">{% for project in phase.projects %}<li><a href="{% url 'roadmap:project' project.id %}"><strong>{{ project.title }}</strong><span>{{ project.level|capfirst }} · {{ project.platform }}</span><b>→</b></a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if phase.resources %}
+  <div>
+    <h2>Further reading</h2>
+    <ul class="link-list">{% for resource in phase.resources %}<li><a href="{{ resource.url }}" target="_blank" rel="noreferrer"><strong>{{ resource.title }}</strong><span>{{ resource.type }} · {{ resource.provider }}</span><b>↗</b></a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
 {% if next_phase %}
 <a class="next-chapter shell" href="{% url 'roadmap:chapter' next_phase.id %}"><small>NEXT CHAPTER</small><strong>{{ next_phase.title }}</strong><span>→</span></a>
 {% endif %}

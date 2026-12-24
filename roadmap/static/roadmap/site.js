@@ -44,7 +44,7 @@
     const text = panel.querySelector("[data-chapter-progress-text]");
     const bar = panel.querySelector("[data-chapter-progress-bar]");
     const state = panel.querySelector("[data-chapter-state]");
-    if (text) text.textContent = `${complete} of ${total} videos watched`;
+    if (text) text.textContent = `${complete} of ${total} topics done`;
     if (bar) bar.style.width = `${total ? (complete / total) * 100 : 0}%`;
     if (state) {
       state.classList.toggle("is-complete", chapterComplete);
@@ -62,7 +62,9 @@
     document.querySelectorAll("[data-topic-id]").forEach((status) => {
       const complete = progress.has(status.dataset.topicId);
       status.classList.toggle("is-complete", complete);
-      status.setAttribute("aria-label", complete ? "Video watched" : "Video not watched");
+      status.setAttribute("aria-pressed", String(complete));
+      const title = status.closest(".topic-row")?.querySelector("h2")?.firstChild?.textContent?.trim() || "topic";
+      status.setAttribute("aria-label", complete ? `${title}: done. Mark as not done` : `Mark ${title} as done`);
       const row = status.closest(".topic-row");
       if (row) row.classList.toggle("is-complete", complete);
       const watch = row?.querySelector("[data-watch-topic]");
@@ -78,12 +80,60 @@
 
   document.addEventListener("click", (event) => {
     const watch = event.target.closest("a[data-watch-topic]");
-    if (!watch) return;
-    progress.add(watch.dataset.watchTopic);
+    const toggle = event.target.closest("button[data-topic-id]");
+    if (watch) {
+      progress.add(watch.dataset.watchTopic);
+    } else if (toggle) {
+      const id = toggle.dataset.topicId;
+      progress.has(id) ? progress.delete(id) : progress.add(id);
+    } else {
+      return;
+    }
     saveProgress();
     renderProgress();
     document.dispatchEvent(new CustomEvent("datlas:progress"));
   });
+
+  // "/" jumps to search from anywhere except a text field.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target;
+    if (target.closest?.("input, textarea, select, [contenteditable='true']")) return;
+    const field = document.querySelector("[data-search-query]")
+      || [...document.querySelectorAll("[data-header-search]")].find((input) => input.offsetParent !== null);
+    if (!field) return;
+    event.preventDefault();
+    field.focus();
+    field.select();
+  });
+
+  // Typeset $…$ and $$…$$ on guide pages.
+  document.querySelectorAll("[data-math]").forEach((element) => {
+    if (typeof window.renderMathInElement !== "function") return;
+    window.renderMathInElement(element, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+      ],
+      throwOnError: false,
+    });
+  });
+
+  // Highlight the guide section being read.
+  const sectionLinks = [...document.querySelectorAll(".guide-aside nav a[href^='#']")];
+  if (sectionLinks.length && "IntersectionObserver" in window) {
+    const byId = new Map(sectionLinks.map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+        sectionLinks.forEach((link) => link.classList.remove("is-current"));
+        byId.get(entry.target.id)?.classList.add("is-current");
+      });
+    }, { rootMargin: "-90px 0px -70% 0px" });
+    byId.forEach((_, id) => {
+      const heading = document.getElementById(id);
+      if (heading) observer.observe(heading);
+    });
+  }
 
   const roadmapSearch = document.querySelector("[data-roadmap-search]");
   const roadmapFilters = [...document.querySelectorAll("[data-roadmap-filter]")];
@@ -92,11 +142,12 @@
 
   const filterRoadmap = () => {
     if (!phaseCards.length) return;
-    const query = (roadmapSearch?.value || "").trim().toLocaleLowerCase();
+    const terms = (roadmapSearch?.value || "").toLocaleLowerCase().split(/\s+/).filter(Boolean);
     let visibleCount = 0;
     phaseCards.forEach((card) => {
       const complete = progress.has(card.dataset.chapterId);
-      const matchesText = !query || card.dataset.search.toLocaleLowerCase().includes(query);
+      const haystack = card.dataset.search.toLocaleLowerCase();
+      const matchesText = terms.every((term) => haystack.includes(term));
       const matchesStatus = activeFilter === "all" || (activeFilter === "complete" ? complete : !complete);
       card.hidden = !(matchesText && matchesStatus);
       if (!card.hidden) visibleCount += 1;
@@ -131,10 +182,11 @@
   const projectSearch = document.querySelector("[data-project-search]");
   const projectCards = [...document.querySelectorAll("[data-project-card]")];
   const filterProjects = () => {
-    const query = (projectSearch?.value || "").trim().toLocaleLowerCase();
+    const terms = (projectSearch?.value || "").toLocaleLowerCase().split(/\s+/).filter(Boolean);
     let visibleCount = 0;
     projectCards.forEach((card) => {
-      card.hidden = Boolean(query) && !card.dataset.search.toLocaleLowerCase().includes(query);
+      const haystack = card.dataset.search.toLocaleLowerCase();
+      card.hidden = !terms.every((term) => haystack.includes(term));
       if (!card.hidden) visibleCount += 1;
     });
     const count = document.querySelector("[data-project-count]");
@@ -165,9 +217,20 @@
 
     const renderSearch = (value, updateAddress = false) => {
       const query = value.trim();
-      const needle = query.toLocaleLowerCase();
-      const matches = needle
-        ? searchCatalog.filter((item) => item.search.toLocaleLowerCase().includes(needle)).slice(0, 60)
+      const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      const kindRank = { Chapter: 0, Guide: 1, Project: 2 };
+      const rank = (item) => {
+        const title = item.title.toLocaleLowerCase();
+        return (terms.every((term) => title.includes(term)) ? 0 : 10) + (kindRank[item.kind] ?? 3);
+      };
+      const matches = terms.length
+        ? searchCatalog
+          .filter((item) => {
+            const haystack = item.search.toLocaleLowerCase();
+            return terms.every((term) => haystack.includes(term));
+          })
+          .sort((a, b) => rank(a) - rank(b))
+          .slice(0, 60)
         : [];
 
       searchResults.replaceChildren();

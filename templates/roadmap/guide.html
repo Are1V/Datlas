@@ -1,0 +1,54 @@
+{% extends 'roadmap/base.html' %}
+{% load static %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'roadmap/vendor/katex/katex.min.css' %}">
+  <script defer src="{% static 'roadmap/vendor/katex/katex.min.js' %}"></script>
+  <script defer src="{% static 'roadmap/vendor/katex/auto-render.min.js' %}"></script>
+{% endblock %}
+{% block content %}
+<section class="chapter-hero guide-hero shell" data-math>
+  <a class="back" href="{% url 'roadmap:guides' %}">← All guides</a>
+  <div class="chapter-label"><span>{{ guide.phase.chapter }}</span><small>GUIDE · ABOUT {{ guide.hours }} HOURS</small></div>
+  <h1>{{ guide.title }}</h1>
+  <p>{{ guide.description }}</p>
+  <p class="chapter-after">Part of
+    <a href="{% url 'roadmap:chapter' guide.phase.id %}{% if guide.topic %}#{{ guide.topic.id }}{% endif %}"><span>{{ guide.phase.chapter }}</span>{{ guide.phase.title }}{% if guide.topic %} · {{ guide.topic.title }}{% endif %}</a>
+  </p>
+</section>
+
+<div class="guide-layout shell">
+  <article class="prose" data-math>
+    {{ guide.content|safe }}
+  </article>
+  <aside class="guide-aside">
+    <nav aria-label="Sections">
+      <h2>On this page</h2>
+      <ol>{% for section in guide.sections %}<li><a href="#{{ section.id }}">{{ section.title }}</a></li>{% endfor %}</ol>
+    </nav>
+    {% if guide.prerequisites %}
+    <div>
+      <h2>Read first</h2>
+      <ul>{% for item in guide.prerequisites %}<li><a href="{% url 'roadmap:guide' item.slug %}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if guide.topic.video_url %}
+    <div>
+      <h2>Watch</h2>
+      <ul><li><a href="{{ guide.topic.video_url }}" target="_blank" rel="noreferrer">{{ guide.topic.video.title|truncatechars:70 }} ↗</a><small>{{ guide.topic.video.channel }}</small></li></ul>
+    </div>
+    {% endif %}
+    {% if guide.resources %}
+    <div>
+      <h2>Reference</h2>
+      <ul>{% for item in guide.resources %}<li><a href="{{ item.url }}" target="_blank" rel="noreferrer">{{ item.title }} ↗</a><small>{{ item.provider }}</small></li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if guide.project %}
+    <div>
+      <h2>Apply it</h2>
+      <ul><li><a href="{% url 'roadmap:project' guide.project.id %}">{{ guide.project.title }}</a><small>{{ guide.project.level|capfirst }} project</small></li></ul>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

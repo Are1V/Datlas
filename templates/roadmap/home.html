@@ -1,5 +1,4 @@
 {% extends 'roadmap/base.html' %}
-{% block title %}Datlas{% endblock %}
 {% block content %}
 <section class="hero shell">
   <div class="hero-copy">
@@ -23,6 +22,7 @@
   <div class="hero-stats">
     <div><strong>{{ chapter_count }}</strong><span>focused chapters</span></div>
     <div><strong>{{ topic_count }}</strong><span>guided topics</span></div>
+    <div><strong>{{ guide_count }}</strong><span>in-depth guides</span></div>
     <div><strong>{{ project_count }}</strong><span>real projects</span></div>
   </div>
 </section>
@@ -52,10 +52,10 @@
     </div>
     <div class="home-projects">
       {% for project in projects %}
-      <a href="{{ project.external_url }}" target="_blank" rel="noreferrer" class="home-project">
+      <a href="{% url 'roadmap:project' project.id %}" class="home-project">
         <span>0{{ forloop.counter }}</span>
-        <div><small>{{ project.platform }}</small><h3>{{ project.title }}</h3><p>{{ project.problem }}</p></div>
-        <b>↗</b>
+        <div><small>{{ project.platform }} · {{ project.level }}</small><h3>{{ project.title }}</h3><p>{{ project.problem }}</p></div>
+        <b>→</b>
       </a>
       {% endfor %}
     </div>

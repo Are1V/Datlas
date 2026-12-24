@@ -1,0 +1,45 @@
+{% extends 'roadmap/base.html' %}
+{% block content %}
+<section class="chapter-hero shell">
+  <a class="back" href="{% url 'roadmap:projects' %}">← All projects</a>
+  <div class="chapter-label"><span>{{ project.number }}</span><small>{{ project.level|upper }} PROJECT · {{ project.platform|upper }}</small></div>
+  <h1>{{ project.title }}</h1>
+  <p>{{ project.problem }}</p>
+  <div class="hero-actions">
+    <a class="button primary" href="{{ project.external_url }}" target="_blank" rel="noreferrer">Open the dataset on {{ project.platform }} <span>↗</span></a>
+  </div>
+</section>
+
+<section class="chapter-brief shell" aria-label="Project brief">
+  <div><h2>Dataset</h2><p>{{ project.dataset }}</p></div>
+  <div><h2>Deliverable</h2><p>{{ project.output }}</p></div>
+  <div><h2>How to judge it</h2><p>{{ project.evaluation }}</p></div>
+</section>
+
+<section class="project-detail shell">
+  <div>
+    <h2>What you will practise</h2>
+    <ul class="check-list">{% for objective in project.objectives %}<li>{{ objective }}</li>{% endfor %}</ul>
+    <h2>Start here</h2>
+    <ol class="step-list">
+      <li>Create the folders in the suggested structure.</li>
+      <li>Record where the data came from and its license in <code>data/README.md</code>.</li>
+      <li>Build the simplest baseline you can defend before anything clever.</li>
+      <li>Keep validation data out of every modelling decision.</li>
+      <li>Write up what you found, what you would do next, and what the data cannot tell you.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Suggested structure</h2>
+    <pre class="tree"><code>{{ project.structure }}</code></pre>
+    {% if project.prerequisite_phases %}
+    <h2>Chapters to finish first</h2>
+    <ul class="link-list">{% for phase in project.prerequisite_phases %}<li><a href="{% url 'roadmap:chapter' phase.id %}"><strong>{{ phase.title }}</strong><span>Chapter {{ phase.chapter }}</span><b>→</b></a></li>{% endfor %}</ul>
+    {% endif %}
+    {% if project.guides %}
+    <h2>Guides that help</h2>
+    <ul class="link-list">{% for guide in project.guides %}<li><a href="{% url 'roadmap:guide' guide.slug %}"><strong>{{ guide.title }}</strong><span>About {{ guide.hours }} h</span><b>→</b></a></li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,10 +1,21 @@
 from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
+from django.utils.html import escape
 from django.core.management import call_command
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .services import curriculum, projects, search, search_catalog, stages
+from .services import (
+    cheatsheets,
+    curriculum,
+    guides,
+    interview_questions,
+    projects,
+    render_markdown,
+    search,
+    search_catalog,
+    stages,
+)
 
 
 class ContentTests(SimpleTestCase):
@@ -26,13 +37,42 @@ class ContentTests(SimpleTestCase):
         self.assertTrue(all("github.com/Are1V/Datlas" not in item["external_url"] for item in projects()))
         self.assertTrue(all(item["platform"] != "Original source" for item in projects()))
 
+    def test_search_matches_every_word_in_any_order(self):
+        results = search("regression linear")
+        self.assertEqual(results[0]["kind"], "Guide")
+        self.assertTrue(all("linear" in r["search"].lower() and "regression" in r["search"].lower() for r in results))
+        self.assertEqual(search("   "), [])
+
+    def test_every_guide_links_to_real_content(self):
+        topic_ids = {topic["id"] for phase in curriculum() for topic in phase["topics"]}
+        project_ids = {project["id"] for project in projects()}
+        slugs = {guide["slug"] for guide in guides()}
+        self.assertEqual(len(guides()), 19)
+        for guide in guides():
+            self.assertIn(guide["topic_id"], topic_ids, guide["slug"])
+            self.assertIn(guide["project_id"], project_ids, guide["slug"])
+            self.assertTrue(set(guide["prerequisite_slugs"]) <= slugs, guide["slug"])
+            self.assertNotIn("MATHTOKEN", guide["content"], guide["slug"])
+
+    def test_markdown_keeps_math_and_code_intact(self):
+        body, sections = render_markdown("## Math\n\nLet $a_1 * b_2$ and\n\n$$x_{i}^2$$\n\n```python\nprice = '$5'\n```\n")
+        self.assertIn("$a_1 * b_2$", body)
+        self.assertIn("$$x_{i}^2$$", body)
+        self.assertIn("price = '$5'", body)
+        self.assertEqual(sections, [{"id": "math", "title": "Math"}])
+
+    def test_reference_content_is_loaded(self):
+        self.assertEqual(len(cheatsheets()), 12)
+        self.assertEqual(len(interview_questions()), 30)
+
     def test_search_finds_topics_and_projects(self):
         self.assertTrue(any(item["title"] == "Transformers" for item in search("transformers")))
         self.assertTrue(any(item["kind"] == "Project" for item in search("Titanic")))
 
     def test_browser_search_catalog_contains_all_content_types(self):
         catalog = search_catalog()
-        self.assertEqual(len(catalog), 38 + 676 + 23)
+        self.assertEqual(len(catalog), 38 + 676 + 19 + 23 + 12 + 30)
+        self.assertTrue(any(item["kind"] == "Guide" for item in catalog))
         self.assertTrue(any(item["kind"] == "Chapter" for item in catalog))
         self.assertTrue(any(item["kind"] == "Project" for item in catalog))
         self.assertTrue(any(item["title"] == "Transformers" for item in catalog))
@@ -41,7 +81,7 @@ class ContentTests(SimpleTestCase):
 @override_settings(SECURE_SSL_REDIRECT=False)
 class PageTests(SimpleTestCase):
     def test_public_pages_render(self):
-        for name in ["home", "roadmap", "projects", "about"]:
+        for name in ["home", "roadmap", "guides", "projects", "interview", "about"]:
             response = self.client.get(reverse(f"roadmap:{name}"))
             self.assertEqual(response.status_code, 200)
             self.assertContains(response, "Datlas")
@@ -83,12 +123,51 @@ class PageTests(SimpleTestCase):
         self.assertContains(response, "Transformers")
         self.assertContains(response, "Titanic survival analysis")
 
-    def test_project_cards_link_to_external_sources(self):
+    def test_project_cards_open_their_briefs(self):
         response = self.client.get(reverse("roadmap:projects"))
         self.assertContains(response, 'class="project-card"', count=23)
-        self.assertContains(response, "https://www.kaggle.com/competitions/titanic")
-        self.assertContains(response, "https://archive.ics.uci.edu/dataset/352/online+retail")
-        self.assertContains(response, "https://github.com/allisonhorst/palmerpenguins")
+        self.assertContains(response, reverse("roadmap:project", args=["titanic"]))
+
+    def test_every_project_brief_links_to_its_dataset(self):
+        for project in projects():
+            response = self.client.get(reverse("roadmap:project", args=[project["id"]]))
+            self.assertContains(response, escape(project["external_url"]))
+            self.assertContains(response, escape(project["evaluation"]))
+
+    def test_every_guide_renders_with_math_support(self):
+        for guide in guides():
+            response = self.client.get(reverse("roadmap:guide", args=[guide["slug"]]))
+            self.assertContains(response, "katex.min.js")
+            self.assertContains(response, "data-math")
+        response = self.client.get(reverse("roadmap:guide", args=["gradient-descent"]))
+        self.assertContains(response, "$$\\theta_{t+1}")
+        self.assertContains(response, 'id="mathematics"')
+
+    def test_guides_page_lists_guides_sheets_and_resources(self):
+        response = self.client.get(reverse("roadmap:guides"))
+        self.assertContains(response, 'class="guide-card"', count=19)
+        self.assertContains(response, 'class="sheet"', count=12)
+        self.assertContains(response, "https://docs.python.org/3/tutorial/index.html")
+
+    def test_interview_page_lists_every_question(self):
+        response = self.client.get(reverse("roadmap:interview"))
+        self.assertContains(response, 'class="question"', count=30)
+
+    def test_chapter_shows_brief_and_topic_details(self):
+        response = self.client.get(reverse("roadmap:chapter", args=["mathematics-for-data-science"]))
+        self.assertContains(response, "Key idea")
+        self.assertContains(response, "Common mistake")
+        self.assertContains(response, "Practice and context")
+        self.assertContains(response, reverse("roadmap:guide", args=["vectors"]))
+        self.assertContains(response, 'rel="canonical"')
+
+    def test_next_chapter_follows_the_roadmap_order(self):
+        response = self.client.get(reverse("roadmap:chapter", args=["exploratory-data-analysis"]))
+        self.assertContains(response, reverse("roadmap:chapter", args=["data-visualization"]))
+
+    def test_unknown_guide_and_project_return_404(self):
+        self.assertEqual(self.client.get("/guides/not-a-guide/").status_code, 404)
+        self.assertEqual(self.client.get("/projects/not-a-project/").status_code, 404)
 
     def test_unknown_chapter_returns_404(self):
         self.assertEqual(self.client.get("/learn/not-a-chapter/").status_code, 404)
@@ -106,6 +185,15 @@ class StaticExportTests(SimpleTestCase):
             self.assertTrue((root / "static" / "roadmap" / "site.css").exists())
             self.assertTrue((root / "static" / "roadmap" / "site.js").exists())
             self.assertTrue((root / "404.html").exists())
+            self.assertTrue((root / "guides" / "gradient-descent" / "index.html").exists())
+            self.assertTrue((root / "projects" / "titanic" / "index.html").exists())
+            self.assertTrue((root / "interview" / "index.html").exists())
+            self.assertTrue((root / "static" / "roadmap" / "vendor" / "katex" / "katex.min.js").exists())
+            sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn("<loc>https://are1v.github.io/Datlas/guides/pca/</loc>", sitemap)
+            self.assertNotIn("/search/", sitemap)
+            self.assertIn("Sitemap: https://are1v.github.io/Datlas/sitemap.xml", (root / "robots.txt").read_text())
+            self.assertIn('<link rel="canonical" href="https://are1v.github.io/Datlas/">', homepage)
             search_page = (root / "search" / "index.html").read_text(encoding="utf-8")
             self.assertIn('id="datlas-search-catalog"', search_page)
             self.assertIn("Titanic survival analysis", search_page)

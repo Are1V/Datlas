@@ -4,12 +4,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{ brand_line }} A complete, open learning map from Python to production AI.">
+  {% with title=page_title|default:"Datlas" description=page_description|default:"A free, open roadmap from Python to machine learning, deep learning and LLM systems, with a hand-picked video for every topic and projects built on real data." %}
+  <title>{{ title }}{% if title != "Datlas" %} · Datlas{% else %} · The open roadmap to Data Science{% endif %}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ page_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Datlas">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ site_origin }}{% static 'roadmap/og.png' %}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endwith %}
   <meta name="theme-color" content="#080b14">
-  <title>{% block title %}Datlas{% endblock %} · Data Science Roadmap</title>
   <link rel="icon" href="{% static 'roadmap/favicon.svg' %}" type="image/svg+xml">
-  <link rel="stylesheet" href="{% static 'roadmap/site.css' %}?v=20261012.1">
-  <script defer src="{% static 'roadmap/site.js' %}?v=20261012.1"></script>
+  <link rel="stylesheet" href="{% static 'roadmap/site.css' %}?v=20261224.1">
+  {% block head %}{% endblock %}
+  <script defer src="{% static 'roadmap/site.js' %}?v=20261224.1"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -24,20 +37,25 @@
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="{% url 'roadmap:roadmap' %}" {% if active == 'roadmap' %}aria-current="page"{% endif %}>Roadmap</a>
+      <a href="{% url 'roadmap:guides' %}" {% if active == 'guides' %}aria-current="page"{% endif %}>Guides</a>
       <a href="{% url 'roadmap:projects' %}" {% if active == 'projects' %}aria-current="page"{% endif %}>Projects</a>
+      <a href="{% url 'roadmap:interview' %}" {% if active == 'interview' %}aria-current="page"{% endif %}>Interview</a>
       <a href="{% url 'roadmap:about' %}" {% if active == 'about' %}aria-current="page"{% endif %}>About</a>
     </nav>
     <div class="header-actions">
       <form class="header-search" action="{% url 'roadmap:search' %}" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
-        <input name="q" aria-label="Search Datlas" placeholder="Search 676 topics">
+        <input name="q" aria-label="Search Datlas" placeholder="Search Datlas" data-header-search>
+        <kbd aria-hidden="true">/</kbd>
       </form>
       <a class="github-link" href="{{ github_url }}" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
       <details class="mobile-nav">
         <summary aria-label="Open navigation"><span></span><span></span><span></span></summary>
         <nav>
           <a href="{% url 'roadmap:roadmap' %}">Roadmap</a>
+          <a href="{% url 'roadmap:guides' %}">Guides</a>
           <a href="{% url 'roadmap:projects' %}">Projects</a>
+          <a href="{% url 'roadmap:interview' %}">Interview</a>
           <a href="{% url 'roadmap:about' %}">About</a>
           <a href="{% url 'roadmap:search' %}">Search</a>
           <a href="{{ github_url }}">GitHub ↗</a>

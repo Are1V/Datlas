@@ -1,25 +1,24 @@
 {% extends 'roadmap/base.html' %}
-{% block title %}Projects{% endblock %}
 {% block content %}
 <section class="page-hero shell compact">
   <div class="signal"><span></span> Real data · Verifiable results</div>
   <h1>Build work worth<br><span>showing.</span></h1>
-  <p>Every card opens the real dataset or project source on Kaggle, GitHub, UCI, OpenML, or the original publisher.</p>
+  <p>Each brief says what to build, how to judge it, and which chapters to finish first, and links to the real dataset on Kaggle, GitHub, UCI, OpenML or the original publisher.</p>
 </section>
 <section class="project-tools shell" aria-label="Filter projects">
-  <label><span>Find a project</span><input type="search" data-project-search placeholder="Search by skill, dataset, or platform…" autocomplete="off"></label>
+  <label><span>Find a project</span><input type="search" data-project-search placeholder="Search by skill, dataset, level or platform…" autocomplete="off"></label>
   <p><strong data-project-count>{{ projects|length }}</strong> projects available</p>
   <p class="filter-empty" data-project-empty hidden>No projects match that search.</p>
 </section>
 <section class="project-grid shell">
   {% for project in projects %}
-  <a class="project-card" data-project-card data-search="{{ project.title }} {{ project.platform }} {{ project.dataset }} {{ project.objectives|join:' ' }}" href="{{ project.external_url }}" target="_blank" rel="noreferrer">
+  <a class="project-card" data-project-card data-search="{{ project.title }} {{ project.level }} {{ project.platform }} {{ project.dataset }} {{ project.objectives|join:' ' }}" href="{% url 'roadmap:project' project.id %}">
     <div class="project-number">{{ forloop.counter|stringformat:'02d' }}</div>
-    <div class="project-source"><span></span>{{ project.platform }}</div>
+    <div class="project-source"><span></span>{{ project.platform }} · {{ project.level }}</div>
     <h2>{{ project.title }}</h2>
     <p>{{ project.problem }}</p>
     <div class="project-tags">{% for objective in project.objectives %}<span>{{ objective }}</span>{% endfor %}</div>
-    <div class="project-open">Open {{ project.platform }} <b>↗</b></div>
+    <div class="project-open">Read the brief <b>→</b></div>
   </a>
   {% endfor %}
 </section>
