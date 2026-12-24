@@ -1,0 +1,20 @@
+name: Check external links
+# Videos, datasets, and references are hosted elsewhere and can disappear.
+# This fails (and GitHub emails the owner) only when a link is gone for certain.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python manage.py check_links
