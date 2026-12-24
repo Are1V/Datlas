@@ -27,14 +27,15 @@ def home(request):
     context = {
         "active": "home",
         "page_description": (
-            "A free, open roadmap from Python to machine learning, deep learning and LLM systems: "
-            "38 chapters, 676 topics with a hand-picked video each, in-depth guides and real-data projects."
+            f"A free, open roadmap from Python to machine learning, deep learning, LLMs and AI agents: "
+            f"{len(phases)} chapters, {sum(len(p['topics']) for p in phases)} topics with a hand-picked video each, "
+            "in-depth guides and real-data projects."
         ),
         "topic_count": sum(len(phase["topics"]) for phase in phases),
         "chapter_count": len(phases),
         "project_count": len(projects()),
         "guide_count": len(guides()),
-        "featured": [phases[n] for n in [1, 8, 12, 23, 37, 25]],
+        "featured": [phases[n] for n in [1, 8, 12, 23, 37, 41]],
         "projects": projects()[:4],
     }
     return render(request, "roadmap/home.html", context)
@@ -44,9 +45,10 @@ def roadmap_view(request):
     return render(request, "roadmap/roadmap.html", {
             "active": "roadmap",
             "stages": stages(),
+            "chapter_count": len(curriculum()),
             "page_title": "Roadmap",
-            "page_description": "All 38 chapters of the Datlas roadmap in eight stages, from Python basics to production AI. "
-            "Progress is saved in your browser.",
+            "page_description": f"All {len(curriculum())} chapters of the Datlas roadmap, from Python basics to "
+            "AI agents and production systems. Progress is saved in your browser.",
         })
 
 
@@ -104,8 +106,8 @@ def project_list(request):
             "active": "projects",
             "projects": projects(),
             "page_title": "Projects",
-            "page_description": "23 portfolio projects on real datasets from Kaggle, UCI, GitHub, OpenML and Hugging Face, "
-            "each with a brief, a deliverable and a way to evaluate it.",
+            "page_description": f"{len(projects())} portfolio projects on real datasets from Kaggle, UCI, GitHub, "
+            "OpenML and Hugging Face, each with a brief, a deliverable and a way to evaluate it.",
         })
 
 
@@ -130,8 +132,8 @@ def interview(request):
             "categories": interview_categories(),
             "question_count": len(interview_questions()),
             "page_title": "Interview questions",
-            "page_description": "Data science interview questions with short model answers: Python, SQL, statistics, "
-            "machine learning, experimentation, product sense and MLOps.",
+            "page_description": "Data science and AI interview questions with short model answers: Python, SQL, statistics, "
+            "machine learning, experimentation, MLOps, LLMs and agents, generative AI and reinforcement learning.",
         },
     )
 

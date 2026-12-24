@@ -178,5 +178,65 @@
     "category": "MLOps",
     "question": "When should retraining be blocked?",
     "answer": "When incoming data fails quality checks, evaluation is unreliable, subgroup or guardrail performance regresses, or deployment cannot be rolled back. A drift alert is a reason to investigate, not unconditional permission to release."
+  },
+  {
+    "id": "question-30",
+    "category": "LLMs & Agents",
+    "question": "What is the KV cache, and why does it limit context length in serving?",
+    "answer": "During generation the keys and values of earlier tokens are stored so each new token can attend to them without recomputing them. Its memory grows with context length, layers, and key-value heads, so long contexts and many concurrent requests are limited by GPU memory rather than compute."
+  },
+  {
+    "id": "question-31",
+    "category": "LLMs & Agents",
+    "question": "When would you use retrieval-augmented generation instead of fine-tuning?",
+    "answer": "Use retrieval when answers depend on facts that change or must be cited, such as documents, policies, or product data. Fine-tune to change behavior, format, or style. The two combine well: fine-tune for the task and retrieve for the facts."
+  },
+  {
+    "id": "question-32",
+    "category": "LLMs & Agents",
+    "question": "How would you evaluate an AI agent?",
+    "answer": "Build a fixed set of realistic tasks with checkable outcomes. Measure task success and also the trajectory: correct tool calls, number of steps, cost, latency, and safety violations. Rerun the set after every change, because agents regress in ways single examples do not show."
+  },
+  {
+    "id": "question-33",
+    "category": "LLMs & Agents",
+    "question": "What is prompt injection, and how do you reduce the risk?",
+    "answer": "It is an instruction hidden in content the model reads, such as a web page or an email, that tries to override what the user asked for. Treat retrieved content as data, give tools the least privilege they need, require confirmation for irreversible actions, and test with injected examples."
+  },
+  {
+    "id": "question-34",
+    "category": "Generative AI",
+    "question": "What does a diffusion model learn during training?",
+    "answer": "It learns to predict the noise that was added to a training example at a randomly chosen noise level. To generate, it starts from pure noise and repeatedly removes the predicted noise until it reaches a sample."
+  },
+  {
+    "id": "question-35",
+    "category": "Generative AI",
+    "question": "Why does a variational autoencoder include a KL-divergence term in its loss?",
+    "answer": "The KL term pulls each encoded distribution toward a standard normal prior. That keeps the latent space smooth and filled in, so decoding random points from the prior gives plausible samples instead of garbage."
+  },
+  {
+    "id": "question-36",
+    "category": "Generative AI",
+    "question": "What is mode collapse in a GAN?",
+    "answer": "The generator produces only a few kinds of output that fool the discriminator and ignores the rest of the data distribution. Check diversity across many samples, not just a few good examples."
+  },
+  {
+    "id": "question-37",
+    "category": "Reinforcement Learning",
+    "question": "What is the difference between on-policy and off-policy learning?",
+    "answer": "On-policy methods such as PPO learn from data collected by the current policy. Off-policy methods such as Q-learning and DQN can learn from data collected by other policies, including old experience stored in a replay buffer."
+  },
+  {
+    "id": "question-38",
+    "category": "Reinforcement Learning",
+    "question": "What does the discount factor control?",
+    "answer": "Gamma, between 0 and 1, weights future rewards against immediate ones. Close to 0 the agent is short-sighted; close to 1 it values long-term return, which can make learning slower and less stable."
+  },
+  {
+    "id": "question-39",
+    "category": "Reinforcement Learning",
+    "question": "How does DPO differ from RLHF with PPO?",
+    "answer": "RLHF first trains a reward model on preferences and then optimizes the policy against it with reinforcement learning. DPO skips both steps: it optimizes the policy directly on preference pairs with a classification-style loss measured against a frozen reference model."
   }
 ]

@@ -130,5 +130,27 @@
       "Use model.eval() plus inference_mode() at inference.",
       "CrossEntropyLoss expects logits, not softmax probabilities."
     ]
+  },
+  {
+    "id": "llm-apps",
+    "title": "LLM apps and agents",
+    "principle": "Retrieve facts, constrain outputs, evaluate everything.",
+    "code": "tool = {\n    \"name\": \"get_weather\",\n    \"description\": \"Current weather for a city\",\n    \"parameters\": {\n        \"type\": \"object\",\n        \"properties\": {\"city\": {\"type\": \"string\"}},\n        \"required\": [\"city\"],\n    },\n}",
+    "notes": [
+      "Treat retrieved and tool content as data, never as instructions.",
+      "Log every tool call, its arguments, and its result.",
+      "Rerun a fixed evaluation set after every prompt or model change."
+    ]
+  },
+  {
+    "id": "reinforcement-learning",
+    "title": "Reinforcement learning",
+    "principle": "Value = reward now + discounted value later.",
+    "code": "def q_update(Q, s, a, r, s_next, done, alpha=0.1, gamma=0.99):\n    target = r if done else r + gamma * max(Q[s_next])\n    Q[s][a] += alpha * (target - Q[s][a])",
+    "notes": [
+      "Report results over several random seeds.",
+      "Watch for agents exploiting loopholes in the reward.",
+      "Start with a table, then move to function approximation."
+    ]
   }
 ]

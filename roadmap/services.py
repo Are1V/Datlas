@@ -17,6 +17,7 @@ STAGE_DEFINITIONS = [
     ("Machine learning", [12, 13, 14, 15, 16, 17]),
     ("Go deeper", [18, 19, 20, 21, 22]),
     ("Deep learning & AI", [23, 24, 37, 25]),
+    ("Frontier AI", [38, 39, 40, 41]),
     ("Applied fields", [26, 27, 28, 29]),
     ("Ship & grow", [30, 31, 32, 33, 34, 36]),
 ]
@@ -106,6 +107,10 @@ def platform_name(url):
         return "NumPy"
     if "palmerpenguins" in host:
         return "Palmer Penguins"
+    if "farama.org" in host:
+        return "Gymnasium"
+    if "nyc.gov" in host:
+        return "NYC TLC"
     return "Original source"
 
 

@@ -504,5 +504,130 @@
       "Evaluate failures systematically"
     ],
     "structure": "README.md\ndata/README.md\nsrc/ingest.py\nsrc/retrieve.py\nsrc/generate.py\nsrc/evaluate.py\ntests/\nreports/evaluation.md"
+  },
+  {
+    "id": "lora-finetune",
+    "title": "Instruction-tune a small language model",
+    "level": "advanced",
+    "prerequisites": [
+      23,
+      24,
+      37
+    ],
+    "problem": "Teach a small open model to follow instructions better with parameter-efficient fine-tuning on a public instruction dataset.",
+    "dataset": "Databricks Dolly 15k",
+    "datasetUrl": "https://huggingface.co/datasets/databricks/databricks-dolly-15k",
+    "output": "A LoRA adapter, a report comparing the base and tuned models, and a model card.",
+    "evaluation": "Hold out 200 prompts; compare base and tuned answers with blind pairwise ratings or an LLM judge you have checked against your own labels; report training time and cost.",
+    "objectives": [
+      "Format instruction data",
+      "Train LoRA adapters",
+      "Evaluate open-ended answers"
+    ],
+    "structure": "data/README.md\nnotebooks/01-data.ipynb\nsrc/format.py\nsrc/train_lora.py\nsrc/evaluate.py\nreports/\nMODEL_CARD.md\nrequirements.txt\nREADME.md"
+  },
+  {
+    "id": "tool-agent",
+    "title": "Research agent with tools",
+    "level": "advanced",
+    "prerequisites": [
+      2,
+      37,
+      41
+    ],
+    "problem": "Answer multi-hop questions by letting a model search, read, and calculate, and show that the tools actually help.",
+    "dataset": "HotpotQA",
+    "datasetUrl": "https://huggingface.co/datasets/hotpotqa/hotpot_qa",
+    "output": "An agent with logged trajectories and an evaluation against a no-tools baseline.",
+    "evaluation": "Exact match and F1 on 200 questions, plus steps, tokens, and cost per answer; read 20 failed trajectories and group the causes.",
+    "objectives": [
+      "Design tool schemas",
+      "Build an agent loop",
+      "Evaluate trajectories"
+    ],
+    "structure": "data/README.md\nsrc/tools.py\nsrc/agent.py\nsrc/evaluate.py\ntests/\nreports/trajectories/\nrequirements.txt\nREADME.md"
+  },
+  {
+    "id": "diffusion-images",
+    "title": "Generate clothing images with diffusion",
+    "level": "advanced",
+    "prerequisites": [
+      23,
+      25,
+      38
+    ],
+    "problem": "Train a small diffusion model that generates new Fashion-MNIST images, optionally conditioned on the clothing class.",
+    "dataset": "Fashion-MNIST",
+    "datasetUrl": "https://github.com/zalandoresearch/fashion-mnist",
+    "output": "A trained model, sample grids, and a notebook that explains the noise schedule and the sampler.",
+    "evaluation": "Compare sample grids across checkpoints, measure class adherence with a separately trained classifier, and search the training set for near-copies of generated images.",
+    "objectives": [
+      "Implement a noise schedule",
+      "Train a denoising network",
+      "Evaluate quality and diversity"
+    ],
+    "structure": "data/README.md\nnotebooks/01-noise-schedule.ipynb\nsrc/model.py\nsrc/train.py\nsrc/sample.py\nsrc/evaluate.py\nreports/\nrequirements.txt\nREADME.md"
+  },
+  {
+    "id": "rl-agent",
+    "title": "Land a lunar module with reinforcement learning",
+    "level": "advanced",
+    "prerequisites": [
+      23,
+      40
+    ],
+    "problem": "Train an agent that lands Gymnasium's Lunar Lander safely, and compare a value-based method with a policy-gradient method.",
+    "dataset": "Gymnasium Lunar Lander",
+    "datasetUrl": "https://gymnasium.farama.org/environments/box2d/lunar_lander/",
+    "output": "Trained agents, learning curves over several seeds, and recorded landings.",
+    "evaluation": "Mean and spread of the return over 100 evaluation episodes for at least three seeds; the environment counts 200 points as solved.",
+    "objectives": [
+      "Train DQN and PPO",
+      "Compare results across seeds",
+      "Spot reward hacking"
+    ],
+    "structure": "src/train_dqn.py\nsrc/train_ppo.py\nsrc/evaluate.py\nconfigs/\nreports/curves/\nvideos/\nrequirements.txt\nREADME.md"
+  },
+  {
+    "id": "multimodal-search",
+    "title": "Text-to-image search with CLIP",
+    "level": "advanced",
+    "prerequisites": [
+      24,
+      25,
+      39
+    ],
+    "problem": "Let people find photos by describing them in words, using a shared image-text embedding space.",
+    "dataset": "Flickr8k",
+    "datasetUrl": "https://www.kaggle.com/datasets/adityajn105/flickr8k",
+    "output": "An embedding index, a small search app, and a retrieval evaluation report.",
+    "evaluation": "Recall at 1, 5, and 10 for held-out captions; review failures by query type such as counting, color, and action.",
+    "objectives": [
+      "Embed images and text",
+      "Build a vector index",
+      "Measure retrieval quality"
+    ],
+    "structure": "data/README.md\nsrc/embed.py\nsrc/index.py\nsrc/app.py\nsrc/evaluate.py\nreports/\nrequirements.txt\nREADME.md"
+  },
+  {
+    "id": "taxi-analytics",
+    "title": "NYC taxi analytics with DuckDB",
+    "level": "intermediate",
+    "prerequisites": [
+      9,
+      10,
+      30
+    ],
+    "problem": "Analyze a year of New York City taxi trips on a laptop with Parquet files and SQL, then turn the analysis into a tested, repeatable pipeline.",
+    "dataset": "NYC TLC trip records",
+    "datasetUrl": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "output": "A repeatable pipeline with data quality checks and a short report on demand by time and place.",
+    "evaluation": "Checks pass on every monthly file, key results match a second implementation in Polars, and the whole pipeline reruns from one command.",
+    "objectives": [
+      "Query Parquet with SQL",
+      "Write data quality checks",
+      "Build a repeatable pipeline"
+    ],
+    "structure": "data/README.md\nsql/\nsrc/download.py\nsrc/checks.py\nsrc/pipeline.py\ntests/\nreports/\nrequirements.txt\nREADME.md"
   }
 ]

@@ -4756,7 +4756,7 @@
       "4-matrix-multiplication",
       "5-gradients"
     ],
-    "videoId": "yIYKR4sgzI8",
+    "videoId": "v_ueBW_5dLg",
     "practice": "Train a small PyTorch model and inspect its learning curves.",
     "projectId": "deep-learning-app"
   },
@@ -5745,7 +5745,7 @@
     "prerequisites": [
       "31-deployment"
     ],
-    "videoId": "gwNPV882tkc",
+    "videoId": "RnYa3QsXRAc",
     "practice": "Track a model run and simulate a distribution change in a monitoring report.",
     "projectId": "monitoring-dashboard",
     "videoStart": 2503
@@ -5756,7 +5756,7 @@
     "prerequisites": [
       "31-deployment"
     ],
-    "videoId": "gwNPV882tkc",
+    "videoId": "6ngxBkx05Fs",
     "practice": "Track a model run and simulate a distribution change in a monitoring report.",
     "projectId": "monitoring-dashboard",
     "videoStart": 2503
@@ -5767,7 +5767,7 @@
     "prerequisites": [
       "31-deployment"
     ],
-    "videoId": "gwNPV882tkc",
+    "videoId": "6ngxBkx05Fs",
     "practice": "Track a model run and simulate a distribution change in a monitoring report.",
     "projectId": "monitoring-dashboard",
     "videoStart": 7198
@@ -5778,7 +5778,7 @@
     "prerequisites": [
       "31-deployment"
     ],
-    "videoId": "gwNPV882tkc",
+    "videoId": "6ngxBkx05Fs",
     "practice": "Track a model run and simulate a distribution change in a monitoring report.",
     "projectId": "monitoring-dashboard",
     "videoStart": 7198
@@ -5789,7 +5789,7 @@
     "prerequisites": [
       "31-deployment"
     ],
-    "videoId": "gwNPV882tkc",
+    "videoId": "kLKBcPonMYw",
     "practice": "Track a model run and simulate a distribution change in a monitoring report.",
     "projectId": "monitoring-dashboard",
     "videoStart": 5654
@@ -5800,7 +5800,7 @@
     "prerequisites": [
       "31-deployment"
     ],
-    "videoId": "gwNPV882tkc",
+    "videoId": "kLKBcPonMYw",
     "practice": "Track a model run and simulate a distribution change in a monitoring report.",
     "projectId": "monitoring-dashboard",
     "videoStart": 5654
@@ -5811,7 +5811,7 @@
     "prerequisites": [
       "31-deployment"
     ],
-    "videoId": "gwNPV882tkc",
+    "videoId": "9I8X-3HIErc",
     "practice": "Track a model run and simulate a distribution change in a monitoring report.",
     "projectId": "monitoring-dashboard",
     "videoStart": 8746
@@ -5822,7 +5822,7 @@
     "prerequisites": [
       "31-deployment"
     ],
-    "videoId": "gwNPV882tkc",
+    "videoId": "_AY8mmbR1o4",
     "practice": "Track a model run and simulate a distribution change in a monitoring report.",
     "projectId": "monitoring-dashboard",
     "videoStart": 5654
@@ -6242,7 +6242,10 @@
   "23-tensors-autograd": {
     "summary": "Represent data as tensors and let automatic differentiation compute gradients through a model.",
     "why": "Tensors and computation graphs are the working language of modern deep-learning frameworks.",
-    "prerequisites": ["23-pytorch", "23-backpropagation"],
+    "prerequisites": [
+      "23-pytorch",
+      "23-backpropagation"
+    ],
     "videoId": "exaWOE8jvy8",
     "practice": "Inspect tensor shapes, devices, and gradients in a small PyTorch model.",
     "projectId": "deep-learning-app"
@@ -6250,7 +6253,10 @@
   "23-datasets-dataloaders": {
     "summary": "Create repeatable input pipelines that batch, shuffle, and transform examples.",
     "why": "Reliable pipelines keep model training fast and prevent data leakage.",
-    "prerequisites": ["23-pytorch", "23-batches"],
+    "prerequisites": [
+      "23-pytorch",
+      "23-batches"
+    ],
     "videoId": "FHdlXe1bSe4",
     "practice": "Write a dataset and data loader for a labeled image folder.",
     "projectId": "deep-learning-app"
@@ -6258,7 +6264,11 @@
   "23-training-loop": {
     "summary": "Connect forward passes, losses, gradients, optimizer steps, and metric logging.",
     "why": "The training loop reveals where learning succeeds or fails.",
-    "prerequisites": ["23-pytorch", "23-loss-functions", "23-backpropagation"],
+    "prerequisites": [
+      "23-pytorch",
+      "23-loss-functions",
+      "23-backpropagation"
+    ],
     "videoId": "FHdlXe1bSe4",
     "practice": "Write a training loop without a high-level trainer and plot the loss.",
     "projectId": "deep-learning-app"
@@ -6266,7 +6276,10 @@
   "23-validation-loop": {
     "summary": "Measure generalization on held-out data and save the strongest checkpoint.",
     "why": "Training loss alone cannot tell you whether a model will work on new data.",
-    "prerequisites": ["23-training-loop", "17-train-validation-test"],
+    "prerequisites": [
+      "23-training-loop",
+      "17-train-validation-test"
+    ],
     "videoId": "FHdlXe1bSe4",
     "practice": "Add validation, early stopping, and checkpoint restoration to a training run.",
     "projectId": "deep-learning-app"
@@ -6274,7 +6287,10 @@
   "23-learning-rate-schedules": {
     "summary": "Change the learning rate during training to balance fast progress and stable convergence.",
     "why": "A schedule can make the same optimizer converge more reliably.",
-    "prerequisites": ["23-learning-rate", "23-adamw"],
+    "prerequisites": [
+      "23-learning-rate",
+      "23-adamw"
+    ],
     "videoId": "IHZwWFHWa-w",
     "practice": "Compare constant, cosine, and step schedules on one model.",
     "projectId": "deep-learning-app"
@@ -6282,7 +6298,10 @@
   "23-residual-connections": {
     "summary": "Add shortcut paths that help information and gradients pass through deep networks.",
     "why": "Residual connections made much deeper models practical to optimize.",
-    "prerequisites": ["23-neural-networks", "23-backpropagation"],
+    "prerequisites": [
+      "23-neural-networks",
+      "23-backpropagation"
+    ],
     "videoId": "aircAruvnKk",
     "practice": "Implement a residual block and compare it with a plain stack of layers.",
     "projectId": "deep-learning-app"
@@ -6290,7 +6309,10 @@
   "23-recurrent-networks": {
     "summary": "Process sequences with a hidden state shared across time steps.",
     "why": "Recurrent networks explain many sequence-modeling ideas that preceded transformers.",
-    "prerequisites": ["23-neural-networks", "23-tanh"],
+    "prerequisites": [
+      "23-neural-networks",
+      "23-tanh"
+    ],
     "videoId": "CqOfi41LfDw",
     "practice": "Train a compact recurrent model on a short sequence task.",
     "projectId": "deep-learning-app"
@@ -6298,7 +6320,10 @@
   "23-model-debugging": {
     "summary": "Use tiny batches, baselines, gradient checks, and learning curves to locate failures.",
     "why": "Most model problems come from data and training mechanics before architecture.",
-    "prerequisites": ["23-training-loop", "23-validation-loop"],
+    "prerequisites": [
+      "23-training-loop",
+      "23-validation-loop"
+    ],
     "videoId": "IN2XmBhILt4",
     "practice": "Force a model to overfit one batch, then diagnose a deliberately broken pipeline.",
     "projectId": "deep-learning-app"
@@ -6306,7 +6331,10 @@
   "23-experiment-tracking": {
     "summary": "Record code, data, hyperparameters, metrics, and artifacts for every run.",
     "why": "Comparable records turn trial and error into evidence.",
-    "prerequisites": ["23-training-loop", "23-validation-loop"],
+    "prerequisites": [
+      "23-training-loop",
+      "23-validation-loop"
+    ],
     "videoId": "FHdlXe1bSe4",
     "practice": "Track three controlled runs and write a short decision log.",
     "projectId": "deep-learning-app"
@@ -6314,7 +6342,10 @@
   "25-image-classification": {
     "summary": "Assign one or more labels to an image and inspect performance by class.",
     "why": "Classification is the clearest complete workflow for learning visual representations.",
-    "prerequisites": ["25-cnns", "25-augmentation"],
+    "prerequisites": [
+      "25-cnns",
+      "25-augmentation"
+    ],
     "videoId": "pDdP0TFzsoQ",
     "practice": "Fine-tune a classifier and review its confusion matrix and hardest examples.",
     "projectId": "deep-learning-app"
@@ -6322,7 +6353,10 @@
   "25-feature-maps": {
     "summary": "Trace how spatial features and receptive fields change across a convolutional network.",
     "why": "Shape and receptive-field reasoning helps diagnose weak vision architectures.",
-    "prerequisites": ["25-convolutions", "25-cnns"],
+    "prerequisites": [
+      "25-convolutions",
+      "25-cnns"
+    ],
     "videoId": "py5byOOHZM8",
     "practice": "Visualize feature maps from early and late layers of a trained CNN.",
     "projectId": "deep-learning-app"
@@ -6330,7 +6364,10 @@
   "25-resnets": {
     "summary": "Use residual blocks to train deep image encoders.",
     "why": "ResNets remain a strong baseline and a foundation for transfer learning.",
-    "prerequisites": ["23-residual-connections", "25-cnns"],
+    "prerequisites": [
+      "23-residual-connections",
+      "25-cnns"
+    ],
     "videoId": "6nQlxJvcTr0",
     "practice": "Fine-tune a small ResNet and compare frozen versus unfrozen layers.",
     "projectId": "deep-learning-app"
@@ -6338,7 +6375,10 @@
   "25-object-detection": {
     "summary": "Locate and classify multiple objects with bounding boxes.",
     "why": "Detection combines localization, classification, and confidence calibration.",
-    "prerequisites": ["25-image-classification", "25-cnns"],
+    "prerequisites": [
+      "25-image-classification",
+      "25-cnns"
+    ],
     "videoId": "QzY57FaENXg",
     "practice": "Run a pretrained detector and inspect false positives, misses, and duplicate boxes.",
     "projectId": "deep-learning-app"
@@ -6346,7 +6386,11 @@
   "25-iou-map": {
     "summary": "Measure box overlap with IoU and summarize detector quality with mean average precision.",
     "why": "Detection needs metrics that reward both correct classes and useful localization.",
-    "prerequisites": ["25-object-detection", "16-precision", "16-recall"],
+    "prerequisites": [
+      "25-object-detection",
+      "16-precision",
+      "16-recall"
+    ],
     "videoId": "QzY57FaENXg",
     "practice": "Compute IoU for sample boxes and compare precision-recall at two thresholds.",
     "projectId": "deep-learning-app"
@@ -6354,7 +6398,10 @@
   "25-yolo": {
     "summary": "Predict object locations and classes in a fast, single-stage detector.",
     "why": "YOLO is a practical entry point for real-time detection systems.",
-    "prerequisites": ["25-object-detection", "25-iou-map"],
+    "prerequisites": [
+      "25-object-detection",
+      "25-iou-map"
+    ],
     "videoId": "QzY57FaENXg",
     "practice": "Fine-tune a small detector and measure accuracy and latency together.",
     "projectId": "deep-learning-app"
@@ -6362,7 +6409,10 @@
   "25-image-segmentation": {
     "summary": "Predict a class for each pixel to separate objects and regions.",
     "why": "Segmentation is essential when the shape and area of an object matter.",
-    "prerequisites": ["25-cnns", "25-object-detection"],
+    "prerequisites": [
+      "25-cnns",
+      "25-object-detection"
+    ],
     "videoId": "pDdP0TFzsoQ",
     "practice": "Train a small binary segmenter and inspect masks at object boundaries.",
     "projectId": "deep-learning-app"
@@ -6370,7 +6420,10 @@
   "25-unet": {
     "summary": "Combine an encoder with skip-connected decoding for precise pixel masks.",
     "why": "U-Net is a practical, widely used segmentation architecture.",
-    "prerequisites": ["25-image-segmentation", "23-residual-connections"],
+    "prerequisites": [
+      "25-image-segmentation",
+      "23-residual-connections"
+    ],
     "videoId": "pDdP0TFzsoQ",
     "practice": "Implement one encoder-decoder skip connection and compare mask quality.",
     "projectId": "deep-learning-app"
@@ -6378,15 +6431,21 @@
   "25-vision-transformers": {
     "summary": "Treat image patches as tokens and learn global visual relationships with attention.",
     "why": "Vision transformers connect modern image systems with transformer foundations.",
-    "prerequisites": ["25-image-classification", "24-attention", "24-transformers"],
-    "videoId": "wjZofJX0v4M",
+    "prerequisites": [
+      "25-image-classification",
+      "24-attention",
+      "24-transformers"
+    ],
+    "videoId": "j3VNqtJUoz0",
     "practice": "Compare predictions from a pretrained CNN and vision transformer on shifted images.",
     "projectId": "deep-learning-app"
   },
   "25-opencv": {
     "summary": "Load, transform, annotate, and export images and video frames with OpenCV.",
     "why": "Production vision work needs dependable image and video processing around the model.",
-    "prerequisites": ["25-image-preprocessing"],
+    "prerequisites": [
+      "25-image-preprocessing"
+    ],
     "videoId": "MmBBVTniWFg",
     "practice": "Build a preprocessing pipeline that resizes, converts color, and draws predictions.",
     "projectId": "deep-learning-app"
@@ -6394,7 +6453,10 @@
   "25-vision-error-analysis": {
     "summary": "Group failures by class, source, lighting, resolution, and other meaningful slices.",
     "why": "Aggregate accuracy can hide systematic failures in a vision system.",
-    "prerequisites": ["25-image-classification", "16-confusion-matrix"],
+    "prerequisites": [
+      "25-image-classification",
+      "16-confusion-matrix"
+    ],
     "videoId": "6nQlxJvcTr0",
     "practice": "Create an error gallery and choose one data or modeling change from the evidence.",
     "projectId": "deep-learning-app"
@@ -6402,7 +6464,10 @@
   "37-language-modeling": {
     "summary": "Model the probability of token sequences and use it to generate language.",
     "why": "Language modeling is the central objective behind general-purpose LLMs.",
-    "prerequisites": ["24-tokenization", "23-neural-networks"],
+    "prerequisites": [
+      "24-tokenization",
+      "23-neural-networks"
+    ],
     "videoId": "wjZofJX0v4M",
     "practice": "Score and compare a few short token sequences with a small open model.",
     "projectId": "sentiment"
@@ -6410,7 +6475,9 @@
   "37-next-token-prediction": {
     "summary": "Predict the next token from preceding context and repeat the process autoregressively.",
     "why": "This simple objective creates surprisingly broad language capabilities at scale.",
-    "prerequisites": ["37-language-modeling"],
+    "prerequisites": [
+      "37-language-modeling"
+    ],
     "videoId": "wjZofJX0v4M",
     "practice": "Inspect next-token probabilities as you change one word in a prompt.",
     "projectId": "sentiment"
@@ -6418,7 +6485,9 @@
   "37-llm-tokenization": {
     "summary": "Split text into reusable subword units and understand token counts and boundaries.",
     "why": "Tokenization affects cost, context length, multilingual behavior, and model inputs.",
-    "prerequisites": ["24-tokenization"],
+    "prerequisites": [
+      "24-tokenization"
+    ],
     "videoId": "fNxaJsNG3-s",
     "practice": "Compare token counts for code, prose, numbers, and two languages.",
     "projectId": "sentiment"
@@ -6426,7 +6495,10 @@
   "37-positional-encoding": {
     "summary": "Add information about token order to an attention-based model.",
     "why": "Attention alone does not know which token came first.",
-    "prerequisites": ["37-llm-tokenization", "4-vectors"],
+    "prerequisites": [
+      "37-llm-tokenization",
+      "4-vectors"
+    ],
     "videoId": "zxQyTK8quyY",
     "practice": "Plot sinusoidal encodings and compare nearby and distant positions.",
     "projectId": "sentiment"
@@ -6434,7 +6506,10 @@
   "37-self-attention": {
     "summary": "Let each token combine information from other tokens in the same sequence.",
     "why": "Self-attention is the main routing mechanism inside transformers.",
-    "prerequisites": ["24-attention", "4-dot-product"],
+    "prerequisites": [
+      "24-attention",
+      "4-dot-product"
+    ],
     "videoId": "PSs6nxngL6k",
     "practice": "Calculate a tiny query-key attention example by hand.",
     "projectId": "sentiment"
@@ -6442,7 +6517,9 @@
   "37-multi-head-attention": {
     "summary": "Run several learned attention projections in parallel and combine their outputs.",
     "why": "Multiple heads let a layer represent different relationships at once.",
-    "prerequisites": ["37-self-attention"],
+    "prerequisites": [
+      "37-self-attention"
+    ],
     "videoId": "zxQyTK8quyY",
     "practice": "Trace tensor shapes through a multi-head attention layer.",
     "projectId": "sentiment"
@@ -6450,7 +6527,11 @@
   "37-transformer-blocks": {
     "summary": "Combine attention, feed-forward layers, normalization, and residual connections.",
     "why": "Repeated transformer blocks form the backbone of modern LLMs.",
-    "prerequisites": ["37-multi-head-attention", "23-residual-connections", "23-batch-normalization"],
+    "prerequisites": [
+      "37-multi-head-attention",
+      "23-residual-connections",
+      "23-batch-normalization"
+    ],
     "videoId": "zxQyTK8quyY",
     "practice": "Diagram one decoder block and label every residual path and tensor shape.",
     "projectId": "sentiment"
@@ -6458,7 +6539,10 @@
   "37-pretraining": {
     "summary": "Learn broad language patterns from large text collections before task-specific adaptation.",
     "why": "Pretraining creates reusable representations and generation behavior.",
-    "prerequisites": ["37-next-token-prediction", "37-transformer-blocks"],
+    "prerequisites": [
+      "37-next-token-prediction",
+      "37-transformer-blocks"
+    ],
     "videoId": "wjZofJX0v4M",
     "practice": "Compare base-model and instruction-model responses to the same prompt.",
     "projectId": "sentiment"
@@ -6466,47 +6550,62 @@
   "37-context-windows": {
     "summary": "Manage the finite token budget available for instructions, evidence, and output.",
     "why": "Context design affects cost, latency, recall, and answer quality.",
-    "prerequisites": ["37-llm-tokenization", "37-transformer-blocks"],
-    "videoId": "wjZofJX0v4M",
+    "prerequisites": [
+      "37-llm-tokenization",
+      "37-transformer-blocks"
+    ],
+    "videoId": "-QVoIxEpFkM",
     "practice": "Budget tokens for a prompt, retrieved passages, and a structured response.",
     "projectId": "sentiment"
   },
   "37-instruction-tuning": {
     "summary": "Adapt a pretrained model to follow human-written tasks and response formats.",
     "why": "Instruction tuning turns a base language model into a more useful assistant.",
-    "prerequisites": ["37-pretraining"],
-    "videoId": "GDN649X_acE",
+    "prerequisites": [
+      "37-pretraining"
+    ],
+    "videoId": "bZQun8Y4L2A",
     "practice": "Write five diverse instruction-response examples for one narrow task.",
     "projectId": "sentiment"
   },
   "37-lora": {
     "summary": "Adapt a model by training small low-rank matrices instead of every parameter.",
     "why": "LoRA makes focused adaptation possible with much less memory and compute.",
-    "prerequisites": ["37-instruction-tuning", "4-matrix-multiplication"],
-    "videoId": "GDN649X_acE",
+    "prerequisites": [
+      "37-instruction-tuning",
+      "4-matrix-multiplication"
+    ],
+    "videoId": "DhRoTONcyZE",
     "practice": "Estimate trainable parameters for full fine-tuning versus a LoRA setup.",
     "projectId": "sentiment"
   },
   "37-prompt-design": {
     "summary": "State the task, context, constraints, examples, and output contract clearly.",
     "why": "A precise prompt makes behavior easier to test and maintain.",
-    "prerequisites": ["37-instruction-tuning"],
-    "videoId": "wjZofJX0v4M",
+    "prerequisites": [
+      "37-instruction-tuning"
+    ],
+    "videoId": "ysPbXH0LpIE",
     "practice": "Create a prompt suite with normal, ambiguous, and adversarial cases.",
     "projectId": "sentiment"
   },
   "37-structured-output": {
     "summary": "Constrain model responses to a schema that software can validate and use.",
     "why": "Reliable applications need parseable results, not loosely formatted prose.",
-    "prerequisites": ["37-prompt-design"],
-    "videoId": "GDN649X_acE",
+    "prerequisites": [
+      "37-prompt-design"
+    ],
+    "videoId": "xpvFinvqRCA",
     "practice": "Define a JSON schema and test repair behavior on invalid output.",
     "projectId": "sentiment"
   },
   "37-embeddings-search": {
     "summary": "Encode text as vectors and retrieve passages by semantic similarity.",
     "why": "Semantic retrieval brings relevant private or current knowledge into an application.",
-    "prerequisites": ["24-embeddings", "4-cosine-similarity"],
+    "prerequisites": [
+      "24-embeddings",
+      "4-cosine-similarity"
+    ],
     "videoId": "viZrOnJclY0",
     "practice": "Embed a small document set and inspect the top results for five queries.",
     "projectId": "sentiment"
@@ -6514,7 +6613,10 @@
   "37-vector-databases": {
     "summary": "Index embedding vectors with metadata for fast filtered similarity search.",
     "why": "A retrieval layer must scale while preserving source and access information.",
-    "prerequisites": ["37-embeddings-search", "9-select"],
+    "prerequisites": [
+      "37-embeddings-search",
+      "9-select"
+    ],
     "videoId": "viZrOnJclY0",
     "practice": "Index chunk embeddings with document IDs and metadata filters.",
     "projectId": "sentiment"
@@ -6522,31 +6624,44 @@
   "37-rag": {
     "summary": "Retrieve relevant evidence and place it in context before generation.",
     "why": "RAG can ground answers in selected sources without retraining the model.",
-    "prerequisites": ["37-vector-databases", "37-context-windows", "37-prompt-design"],
-    "videoId": "GDN649X_acE",
+    "prerequisites": [
+      "37-vector-databases",
+      "37-context-windows",
+      "37-prompt-design"
+    ],
+    "videoId": "T-D1OfcDW1M",
     "practice": "Build a document question-answering pipeline that returns source citations.",
     "projectId": "sentiment"
   },
   "37-llm-evaluation": {
     "summary": "Measure task success with fixed datasets, rubrics, traces, and human review.",
     "why": "LLM behavior varies, so changes need repeatable evaluation before release.",
-    "prerequisites": ["37-prompt-design", "16-accuracy"],
-    "videoId": "GDN649X_acE",
+    "prerequisites": [
+      "37-prompt-design",
+      "16-accuracy"
+    ],
+    "videoId": "6eOcgYP5D4Q",
     "practice": "Create a 20-case evaluation set and compare two prompts blindly.",
     "projectId": "sentiment"
   },
   "37-hallucinations": {
     "summary": "Detect unsupported claims and design grounding, citation, and abstention behavior.",
     "why": "Confident fabrication is a central product risk for generative systems.",
-    "prerequisites": ["37-rag", "37-llm-evaluation"],
-    "videoId": "GDN649X_acE",
+    "prerequisites": [
+      "37-rag",
+      "37-llm-evaluation"
+    ],
+    "videoId": "cfqtFvWOfg0",
     "practice": "Label unsupported claims in model answers and test an abstention rule.",
     "projectId": "sentiment"
   },
   "37-quantization": {
     "summary": "Store and compute model weights at lower precision to reduce memory and latency.",
     "why": "Quantization can make capable models practical on smaller hardware.",
-    "prerequisites": ["37-transformer-blocks", "23-pytorch"],
+    "prerequisites": [
+      "37-transformer-blocks",
+      "23-pytorch"
+    ],
     "videoId": "exaWOE8jvy8",
     "practice": "Compare model size, speed, and output quality at two numerical precisions.",
     "projectId": "sentiment"
@@ -6554,9 +6669,595 @@
   "37-inference-serving": {
     "summary": "Serve model requests with batching, caching, observability, and resource limits.",
     "why": "A useful LLM product must control latency, throughput, reliability, and cost.",
-    "prerequisites": ["37-quantization", "31-fastapi", "32-monitoring"],
-    "videoId": "wjZofJX0v4M",
+    "prerequisites": [
+      "37-quantization",
+      "31-fastapi",
+      "32-monitoring"
+    ],
+    "videoId": "McLdlg5Gc9s",
     "practice": "Design an inference API and measure time-to-first-token and total latency.",
     "projectId": "sentiment"
+  },
+  "38-generative-vs-discriminative": {
+    "summary": "A discriminative model learns p(y | x) to predict labels; a generative model learns p(x) or p(x, y), so it can produce new examples.",
+    "why": "Knowing which distribution a model learns tells you what it can do: classify, score likelihood, or sample.",
+    "prerequisites": [
+      "6-conditional-probability",
+      "6-bayes-theorem",
+      "14-naive-bayes"
+    ],
+    "videoId": "LL5v_vCtjag",
+    "practice": "Fit Gaussian naive Bayes and logistic regression to the same two-class data, then draw new points from the naive Bayes class densities.",
+    "projectId": "diffusion-images"
+  },
+  "38-autoencoders": {
+    "summary": "An encoder compresses an input into a small latent vector and a decoder reconstructs the input from it.",
+    "why": "Learned compression underlies denoising, anomaly detection, and the latent spaces used by modern image generators.",
+    "prerequisites": [
+      "23-neural-networks",
+      "23-mse"
+    ],
+    "videoId": "hZ4a4NgM3u0",
+    "practice": "Train an autoencoder on Fashion-MNIST with a 16-dimensional bottleneck and plot reconstructions next to the originals.",
+    "projectId": "diffusion-images"
+  },
+  "38-variational-autoencoders": {
+    "summary": "A VAE encodes each input as a distribution over latent codes and trains on a reconstruction term plus a KL penalty, together the evidence lower bound (ELBO).",
+    "why": "The KL penalty keeps the latent space smooth, so decoding random latent points gives plausible new samples.",
+    "prerequisites": [
+      "38-autoencoders",
+      "6-normal-gaussian",
+      "6-maximum-likelihood-estimation"
+    ],
+    "videoId": "qJeaCHQ1k2w",
+    "practice": "Implement the reparameterization trick, train a VAE with a 2-dimensional latent space, and decode a grid of latent points.",
+    "projectId": "diffusion-images"
+  },
+  "38-gans": {
+    "summary": "A generator turns random noise into samples while a discriminator learns to tell them from real data; both improve by competing.",
+    "why": "GANs produce sharp samples quickly and introduced adversarial training, but they are notoriously unstable to train.",
+    "prerequisites": [
+      "23-binary-cross-entropy",
+      "23-backpropagation"
+    ],
+    "videoId": "8L11aMN5KY8",
+    "practice": "Train a small GAN on 2-D data and watch for mode collapse by plotting generated points every few epochs.",
+    "projectId": "diffusion-images"
+  },
+  "38-diffusion-models": {
+    "summary": "A diffusion model is trained to remove noise; generation starts from pure noise and denoises it step by step into a sample.",
+    "why": "Diffusion is the backbone of today's image, video, and audio generators because it trains stably and covers the data distribution well.",
+    "prerequisites": [
+      "38-variational-autoencoders",
+      "6-normal-gaussian"
+    ],
+    "videoId": "iv-5mZ_9CPY",
+    "practice": "Add increasing Gaussian noise to one image in ten steps and plot how quickly its structure disappears.",
+    "projectId": "diffusion-images"
+  },
+  "38-ddpm": {
+    "summary": "DDPM adds Gaussian noise over T steps according to a variance schedule and trains a network to predict the added noise at any step.",
+    "why": "Predicting noise with a plain mean-squared-error loss is what makes diffusion training stable and simple to implement.",
+    "prerequisites": [
+      "38-diffusion-models",
+      "23-mse"
+    ],
+    "videoId": "EhndHhIvWWw",
+    "practice": "Implement the closed-form forward step x_t = sqrt(alpha_bar_t) x_0 + sqrt(1 - alpha_bar_t) noise and check that alpha_bar_T is close to zero for your schedule.",
+    "projectId": "diffusion-images"
+  },
+  "38-latent-diffusion": {
+    "summary": "Latent diffusion runs the denoising process in the compressed latent space of an autoencoder and conditions it on text through cross-attention.",
+    "why": "Working in latent space cuts compute enough to generate large images on a single consumer GPU.",
+    "prerequisites": [
+      "38-diffusion-models",
+      "38-autoencoders",
+      "24-attention"
+    ],
+    "videoId": "J87hffSMB60",
+    "practice": "Generate images with an open latent diffusion model in the diffusers library and compare 10, 25, and 50 sampling steps.",
+    "projectId": "diffusion-images"
+  },
+  "38-classifier-free-guidance": {
+    "summary": "Guidance mixes conditional and unconditional noise predictions to push samples toward the prompt, trading diversity for adherence.",
+    "why": "The guidance scale is the main control over how closely a generated image follows its text prompt.",
+    "prerequisites": [
+      "38-latent-diffusion"
+    ],
+    "videoId": "8oWZ1bHwyRI",
+    "practice": "Sample the same prompt and seed at guidance scales 1, 4, 8, and 15 and describe what changes.",
+    "projectId": "diffusion-images"
+  },
+  "38-flow-matching": {
+    "summary": "Flow matching trains a network to predict the velocity that carries noise to data along a simple path, then integrates that velocity to generate samples.",
+    "why": "Several recent image and video models use flow matching because it is simple to train and can sample in fewer steps.",
+    "prerequisites": [
+      "38-diffusion-models",
+      "5-derivatives"
+    ],
+    "videoId": "firXjwZ_6KI",
+    "practice": "Train a flow-matching model on 2-D two-moons data and generate samples with 5, 20, and 100 Euler steps.",
+    "projectId": "diffusion-images"
+  },
+  "39-multimodal-basics": {
+    "summary": "Multimodal models take in or produce more than one kind of data, such as text together with images, audio, or video.",
+    "why": "Many real tasks, from reading receipts to describing scenes, need more than text.",
+    "prerequisites": [
+      "24-embeddings",
+      "25-cnns"
+    ],
+    "videoId": "J51oZYcNvP8",
+    "practice": "List three products you use that combine modalities and name the input and output types of each.",
+    "projectId": "multimodal-search"
+  },
+  "39-clip": {
+    "summary": "CLIP trains an image encoder and a text encoder together so matching image-caption pairs score high and mismatched pairs score low.",
+    "why": "A shared image-text embedding space powers zero-shot classification, image search, and text conditioning in image generators.",
+    "prerequisites": [
+      "39-multimodal-basics",
+      "4-cosine-similarity",
+      "24-embeddings"
+    ],
+    "videoId": "KcSXcpluDe4",
+    "practice": "Embed 20 images and their 20 captions with CLIP and check how often the correct caption ranks first.",
+    "projectId": "multimodal-search"
+  },
+  "39-zero-shot-classification": {
+    "summary": "Classify images without training by comparing each image embedding with the embeddings of prompts such as \"a photo of a dog\".",
+    "why": "It gives a strong baseline for a new set of labels in minutes, before any data is labeled.",
+    "prerequisites": [
+      "39-clip",
+      "16-accuracy"
+    ],
+    "videoId": "98POYg2HZqQ",
+    "practice": "Run zero-shot CLIP on a labeled image dataset, then try three prompt templates and compare accuracy.",
+    "projectId": "multimodal-search"
+  },
+  "39-vision-language-models": {
+    "summary": "A vision-language model feeds features from an image encoder into a language model, so it can describe, read, and answer questions about images.",
+    "why": "One model with a text prompt can handle documents, charts, screenshots, and photos.",
+    "prerequisites": [
+      "39-clip",
+      "25-vision-transformers",
+      "37-transformer-blocks"
+    ],
+    "videoId": "lOD_EE96jhM",
+    "practice": "Ask an open vision-language model ten questions about charts and receipts and record which kinds of question it gets wrong.",
+    "projectId": "multimodal-search"
+  },
+  "39-multimodal-rag": {
+    "summary": "Multimodal RAG retrieves images, tables, and text from a shared index and passes the evidence to a model that can read all of it.",
+    "why": "Real documents mix text with figures and tables that text-only retrieval misses.",
+    "prerequisites": [
+      "37-rag",
+      "37-vector-databases",
+      "39-clip"
+    ],
+    "videoId": "anLahYrEFiQ",
+    "practice": "Index the pages of a PDF both as images and as extracted text, and compare which questions each index answers correctly.",
+    "projectId": "multimodal-search"
+  },
+  "39-audio-features": {
+    "summary": "Audio is a waveform sampled thousands of times per second; a mel spectrogram shows its frequency content over time on a scale closer to human hearing.",
+    "why": "Most speech and audio models take spectrograms, or features derived from them, as input.",
+    "prerequisites": [
+      "8-arrays",
+      "25-images-as-tensors"
+    ],
+    "videoId": "9GHCiiDLHQ4",
+    "practice": "Load a short recording with librosa and plot its waveform and mel spectrogram one above the other.",
+    "projectId": "multimodal-search"
+  },
+  "39-speech-recognition": {
+    "summary": "Whisper is an encoder-decoder transformer trained on a large amount of transcribed audio that turns spectrograms into text in many languages.",
+    "why": "Accurate open speech recognition turns meetings, calls, and videos into searchable data.",
+    "prerequisites": [
+      "39-audio-features",
+      "24-transformers"
+    ],
+    "videoId": "uFOkMme19Zs",
+    "practice": "Transcribe five short clips with a Whisper model and compute the word error rate against your own transcripts.",
+    "projectId": "multimodal-search"
+  },
+  "39-text-to-speech": {
+    "summary": "Neural text-to-speech predicts acoustic features or audio tokens from text and turns them into a waveform with a vocoder or codec decoder.",
+    "why": "Voice interfaces and accessibility tools depend on natural speech synthesis, and voice cloning raises questions of consent.",
+    "prerequisites": [
+      "39-audio-features",
+      "37-next-token-prediction"
+    ],
+    "videoId": "4Lbox-d0UcE",
+    "practice": "Synthesize the same paragraph with two open text-to-speech models and compare naturalness, speed, and the pronunciation of rare words.",
+    "projectId": "multimodal-search"
+  },
+  "40-rl-basics": {
+    "summary": "In reinforcement learning an agent observes a state, takes an action, and receives a reward, and it aims to maximize the total reward over time.",
+    "why": "It fits problems where the right answer is not labeled but outcomes can be scored, such as games, control, and recommendations.",
+    "prerequisites": [
+      "12-supervised-learning",
+      "6-expected-value"
+    ],
+    "videoId": "Z-T0iJEXiwM",
+    "practice": "Write down the states, actions, and rewards for a thermostat and for a game of chess.",
+    "projectId": "rl-agent"
+  },
+  "40-multi-armed-bandits": {
+    "summary": "A bandit repeatedly chooses among options with unknown payoffs and has to balance trying options against using the best one found so far.",
+    "why": "Bandits run real systems such as ad selection and adaptive experiments, and they are the simplest reinforcement learning setting.",
+    "prerequisites": [
+      "40-rl-basics",
+      "6-bernoulli"
+    ],
+    "videoId": "e3L4VocZnnQ",
+    "practice": "Simulate a five-armed Bernoulli bandit and compare epsilon-greedy with Thompson sampling over 10,000 pulls.",
+    "projectId": "rl-agent"
+  },
+  "40-exploration-exploitation": {
+    "summary": "Exploiting picks the best-known action; exploring tries others that might be better. Epsilon-greedy with a decaying epsilon is a common way to balance the two.",
+    "why": "Too little exploration locks an agent into a poor strategy; too much wastes reward.",
+    "prerequisites": [
+      "40-multi-armed-bandits"
+    ],
+    "videoId": "mo96Nqlo1L8",
+    "practice": "Plot cumulative regret for epsilon values of 0, 0.01, 0.1, and 0.3 in your bandit simulation.",
+    "projectId": "rl-agent"
+  },
+  "40-markov-decision-processes": {
+    "summary": "A Markov decision process defines states, actions, transition probabilities, rewards, and a discount factor; the next state depends only on the current state and action.",
+    "why": "Almost every reinforcement learning algorithm is stated in terms of an MDP, so it is the vocabulary of the field.",
+    "prerequisites": [
+      "40-rl-basics",
+      "6-conditional-probability"
+    ],
+    "videoId": "2iF9PRriA7w",
+    "practice": "Model a 3-by-3 grid world with a goal, a trap, and slippery moves as an MDP, and write out the transition table for one cell.",
+    "projectId": "rl-agent"
+  },
+  "40-bellman-equation": {
+    "summary": "A value function gives the expected discounted return from a state; the Bellman equation writes it as the immediate reward plus the discounted value of the next state.",
+    "why": "This recursive relation is the basis of value iteration, Q-learning, and actor-critic methods.",
+    "prerequisites": [
+      "40-markov-decision-processes",
+      "6-expected-value"
+    ],
+    "videoId": "_j6pvGEchWU",
+    "practice": "Run value iteration on your grid world until no value changes by more than 0.001, then draw the greedy policy.",
+    "projectId": "rl-agent"
+  },
+  "40-q-learning": {
+    "summary": "Q-learning learns action values from experience by moving Q(s, a) toward the target r + gamma * max over a' of Q(s', a'), without a model of the environment.",
+    "why": "It is the simplest algorithm that learns an optimal policy purely from trial and error.",
+    "prerequisites": [
+      "40-bellman-equation",
+      "40-exploration-exploitation"
+    ],
+    "videoId": "0iqz4tcKN58",
+    "practice": "Train tabular Q-learning on Gymnasium's FrozenLake and report the success rate of the greedy policy over 1,000 episodes.",
+    "projectId": "rl-agent"
+  },
+  "40-deep-q-networks": {
+    "summary": "DQN replaces the Q-table with a neural network and stabilizes training with experience replay and a slowly updated target network.",
+    "why": "Function approximation lets value-based methods work when there are far too many states for a table, such as raw game pixels.",
+    "prerequisites": [
+      "40-q-learning",
+      "23-neural-networks"
+    ],
+    "videoId": "wrBUkpiRvCA",
+    "practice": "Train DQN on CartPole and compare learning curves with and without the target network.",
+    "projectId": "rl-agent"
+  },
+  "40-policy-gradients": {
+    "summary": "Policy-gradient methods adjust the policy's parameters directly, making actions that led to a high return more likely, as in REINFORCE.",
+    "why": "They handle continuous actions and stochastic policies, and they underlie the methods used to fine-tune language models.",
+    "prerequisites": [
+      "40-bellman-equation",
+      "5-gradients",
+      "6-expected-value"
+    ],
+    "videoId": "e20EY4tFC_Q",
+    "practice": "Implement REINFORCE on CartPole and show how subtracting a baseline reduces the variance of the gradient estimates.",
+    "projectId": "rl-agent"
+  },
+  "40-actor-critic": {
+    "summary": "An actor chooses actions while a critic estimates value; the critic's advantage estimates reduce the variance of the actor's policy-gradient updates.",
+    "why": "Most modern deep reinforcement learning algorithms, including PPO and SAC, are actor-critic methods.",
+    "prerequisites": [
+      "40-policy-gradients"
+    ],
+    "videoId": "oejFZShW9hU",
+    "practice": "Add a learned value baseline to your REINFORCE agent and compare how many episodes each version needs.",
+    "projectId": "rl-agent"
+  },
+  "40-ppo": {
+    "summary": "PPO limits how far each update can move the policy by clipping the probability ratio between the new and old policies.",
+    "why": "Its stability and simplicity made PPO a default for robotics, games, and the original RLHF pipelines.",
+    "prerequisites": [
+      "40-actor-critic"
+    ],
+    "videoId": "HrapVFNBN64",
+    "practice": "Train PPO on LunarLander with Stable-Baselines3 and plot the mean episode return across three seeds.",
+    "projectId": "rl-agent"
+  },
+  "40-rlhf": {
+    "summary": "RLHF trains a reward model on human comparisons between answers, then optimizes the language model against that reward, usually with PPO and a penalty for drifting from the original model.",
+    "why": "RLHF was a key step in turning pretrained language models into helpful assistants.",
+    "prerequisites": [
+      "40-ppo",
+      "37-instruction-tuning"
+    ],
+    "videoId": "qPN_XZcJf_s",
+    "practice": "Collect 30 pairwise preferences between two models' answers and fit a Bradley-Terry reward model on simple text features.",
+    "projectId": "lora-finetune"
+  },
+  "40-dpo": {
+    "summary": "DPO fine-tunes a model directly on preference pairs with a classification-style loss, without a separate reward model or a reinforcement learning loop.",
+    "why": "It is simpler and cheaper than RLHF, so it is widely used to align open models.",
+    "prerequisites": [
+      "40-rlhf",
+      "14-log-loss"
+    ],
+    "videoId": "XZLc09hkMwA",
+    "practice": "Fine-tune a small model with DPO using the TRL library on a public preference dataset and compare its answers before and after.",
+    "projectId": "lora-finetune"
+  },
+  "40-grpo": {
+    "summary": "Group relative policy optimization samples several answers per prompt and scores each one against the group's average reward, so no value network is needed.",
+    "why": "Reinforcement learning with checkable rewards, such as correct math answers, is how recent reasoning models learn to work step by step.",
+    "prerequisites": [
+      "40-ppo",
+      "37-reasoning-models"
+    ],
+    "videoId": "4XqexiQSx_Y",
+    "practice": "For one prompt with eight sampled answers and their rewards, compute each answer's group-normalized advantage by hand.",
+    "projectId": "lora-finetune"
+  },
+  "40-gymnasium": {
+    "summary": "Gymnasium provides standard reinforcement learning environments behind one reset-and-step interface, from CartPole to Atari games and robot simulations.",
+    "why": "Standard environments make algorithms comparable and let you test ideas before touching a real system.",
+    "prerequisites": [
+      "40-rl-basics",
+      "1-oop"
+    ],
+    "videoId": "vufTSJbzKGU",
+    "practice": "Write a random agent for LunarLander, record its average return, and use it as the baseline every trained agent must beat.",
+    "projectId": "rl-agent"
+  },
+  "41-what-are-agents": {
+    "summary": "An AI agent uses a language model to decide which actions to take, carries them out with tools, and uses the results to decide what to do next.",
+    "why": "Agents let models complete multi-step tasks such as research, data analysis, and coding instead of answering a single prompt.",
+    "prerequisites": [
+      "37-prompt-design"
+    ],
+    "videoId": "FwOTs4UxQS4",
+    "practice": "Pick a task you do every week and write out the steps, tools, and decisions an agent would need to do it.",
+    "projectId": "tool-agent"
+  },
+  "41-tool-calling": {
+    "summary": "The model receives tool names, descriptions, and JSON schemas; it replies with a structured call, your code runs it, and the result goes back into the conversation.",
+    "why": "Tool calling connects models to live data, calculations, and actions they cannot perform on their own.",
+    "prerequisites": [
+      "41-what-are-agents",
+      "2-json",
+      "2-apis",
+      "37-structured-output"
+    ],
+    "videoId": "h8gMhXYAv1k",
+    "practice": "Define a weather tool with a JSON schema, let a model call it, and validate the arguments before running the function.",
+    "projectId": "tool-agent"
+  },
+  "41-react-loop": {
+    "summary": "ReAct interleaves reasoning with tool calls and observations, so the model can plan, act, check the result, and adjust.",
+    "why": "This loop is the core pattern behind most agents, from research assistants to coding agents.",
+    "prerequisites": [
+      "41-tool-calling"
+    ],
+    "videoId": "vFdIrZyKEwQ",
+    "practice": "Write a ReAct loop from scratch with a step limit, and print each thought, action, and observation.",
+    "projectId": "tool-agent"
+  },
+  "41-model-context-protocol": {
+    "summary": "MCP is an open protocol that lets an AI application connect to servers that expose tools, resources, and prompts through one standard interface.",
+    "why": "A tool written once as an MCP server can be used by many different AI applications and models.",
+    "prerequisites": [
+      "41-tool-calling",
+      "2-http-basics"
+    ],
+    "videoId": "eur8dUO9mvE",
+    "practice": "Build a small MCP server with one tool that queries a local SQLite database, and connect it to an MCP-capable client.",
+    "projectId": "tool-agent"
+  },
+  "41-context-engineering": {
+    "summary": "Context engineering decides what goes into the model's limited context at each step: instructions, retrieved facts, tool results, summaries, and long-term memory.",
+    "why": "Long-running agents fail when their context fills with stale or irrelevant information, so what you leave out matters as much as what you put in.",
+    "prerequisites": [
+      "37-context-windows",
+      "37-rag"
+    ],
+    "videoId": "4GiqzUHD5AA",
+    "practice": "Run an agent for 30 steps, log the context size at each step, and add summarization when it passes a threshold.",
+    "projectId": "tool-agent"
+  },
+  "41-planning": {
+    "summary": "Planning breaks a goal into ordered subtasks, either upfront or step by step, and replans when results show the plan was wrong.",
+    "why": "Explicit plans make long tasks more reliable and easier to inspect and debug.",
+    "prerequisites": [
+      "41-react-loop"
+    ],
+    "videoId": "S8v-dR4s29M",
+    "practice": "Have an agent write a plan before acting on a research question, then compare its success rate with and without the planning step.",
+    "projectId": "tool-agent"
+  },
+  "41-multi-agent-systems": {
+    "summary": "Multi-agent systems split work between specialized agents, such as a planner and several workers, that pass messages or results to each other.",
+    "why": "Splitting work can parallelize research and keep each context focused, but it multiplies cost and the ways things can fail.",
+    "prerequisites": [
+      "41-planning"
+    ],
+    "videoId": "sWH0T4Zez6I",
+    "practice": "Split a research task between an orchestrator and two worker agents, and compare quality and token cost with a single agent.",
+    "projectId": "tool-agent"
+  },
+  "41-agent-frameworks": {
+    "summary": "Frameworks such as LangGraph and the agent SDKs from model providers handle state, tool routing, retries, and tracing for agent workflows.",
+    "why": "They save boilerplate in larger systems but add abstraction, so understand the plain loop first.",
+    "prerequisites": [
+      "41-react-loop"
+    ],
+    "videoId": "qAF1NjEVHhY",
+    "practice": "Rebuild your from-scratch ReAct agent in one framework and list what the framework now handles for you.",
+    "projectId": "tool-agent"
+  },
+  "41-coding-agents": {
+    "summary": "Coding agents read files, run commands and tests, and edit code inside a harness that controls their tools, permissions, and context.",
+    "why": "Coding is one of the most common uses of agents, and harness design shows what makes an agent dependable.",
+    "prerequisites": [
+      "41-react-loop",
+      "3-git"
+    ],
+    "videoId": "XJuLcDxtTz0",
+    "practice": "Give a coding agent a small bug with a failing test, and review every command it runs before accepting the change.",
+    "projectId": "tool-agent"
+  },
+  "41-agent-evaluation": {
+    "summary": "Agent evaluation checks both the outcome and the path: task success, correct tool calls, number of steps, cost, latency, and safety on a fixed set of test tasks.",
+    "why": "Agents fail in long, branching ways, so without repeatable evaluations you cannot tell whether a change made them better.",
+    "prerequisites": [
+      "37-llm-evaluation",
+      "41-react-loop"
+    ],
+    "videoId": "vuBvf7ZRKTA",
+    "practice": "Write 20 test tasks with expected outcomes and score your agent on success rate, mean steps, and cost per task.",
+    "projectId": "tool-agent"
+  },
+  "41-prompt-injection": {
+    "summary": "Prompt injection hides instructions in content the agent reads, such as web pages, emails, or files, to make it take actions its user did not intend.",
+    "why": "An agent that reads untrusted content and also holds tools or credentials can be turned against its user.",
+    "prerequisites": [
+      "41-tool-calling"
+    ],
+    "videoId": "jrHRe9lSqqA",
+    "practice": "Put a hidden instruction in a test web page, check whether your agent follows it, then add least-privilege tools and a confirmation step for risky actions.",
+    "projectId": "tool-agent"
+  },
+  "37-mixture-of-experts": {
+    "summary": "A mixture-of-experts layer holds many feed-forward experts and a router that sends each token to only a few of them.",
+    "why": "It lets a model grow its total parameters without growing the computation per token, which is why many large open and frontier models use it.",
+    "prerequisites": [
+      "37-transformer-blocks",
+      "23-softmax"
+    ],
+    "videoId": "sOPDGQjFcuM",
+    "practice": "Work out total and active parameters for a layer with 64 experts of 50 million parameters each when every token uses 2 experts.",
+    "projectId": "lora-finetune"
+  },
+  "37-llm-as-judge": {
+    "summary": "An LLM judge scores or compares model outputs against a rubric, standing in for human raters on large evaluation sets.",
+    "why": "It makes evaluating open-ended text affordable, but judges have biases, such as favoring longer answers or the answer shown first.",
+    "prerequisites": [
+      "37-llm-evaluation"
+    ],
+    "videoId": "trfUBIDeI1Y",
+    "practice": "Have a judge model score 30 answers you also rated yourself, measure the agreement, then swap the answer order to test for position bias.",
+    "projectId": "lora-finetune"
+  },
+  "37-distillation": {
+    "summary": "Distillation trains a smaller student model to match a larger teacher model's outputs or probability distributions.",
+    "why": "Many small, fast models you can run locally were distilled from larger ones.",
+    "prerequisites": [
+      "23-categorical-cross-entropy",
+      "37-pretraining"
+    ],
+    "videoId": "jrJKRYAdh7I",
+    "practice": "Distill a ResNet teacher into a small CNN on CIFAR-10 using softened logits, and compare it with the same student trained on labels alone.",
+    "projectId": "lora-finetune"
+  },
+  "37-kv-cache": {
+    "summary": "During generation the keys and values of earlier tokens are stored, so each new token only computes attention for itself instead of reprocessing the whole sequence.",
+    "why": "The KV cache makes generation fast but dominates GPU memory for long contexts, which drives serving cost.",
+    "prerequisites": [
+      "37-self-attention",
+      "37-context-windows"
+    ],
+    "videoId": "o0gkdZBtwEg",
+    "practice": "Estimate the KV-cache memory for one 32k-token sequence in a model with 32 layers, 8 key-value heads of size 128, and 16-bit values.",
+    "projectId": "lora-finetune"
+  },
+  "37-reasoning-models": {
+    "summary": "Reasoning models are trained to work through intermediate steps before answering, spending more computation at inference time on harder problems.",
+    "why": "More thinking at test time improves accuracy on math, code, and planning, at a cost in latency and price.",
+    "prerequisites": [
+      "37-prompt-design",
+      "37-instruction-tuning"
+    ],
+    "videoId": "DAlC8mL5ZlI",
+    "practice": "Compare a model with and without step-by-step reasoning on 20 multi-step math word problems, recording accuracy and tokens used.",
+    "projectId": "lora-finetune"
+  },
+  "8-polars": {
+    "summary": "Polars is a fast DataFrame library with a lazy query engine that uses all CPU cores and handles larger datasets than pandas comfortably can.",
+    "why": "Its expression API and speed make it a common modern alternative to pandas for large data.",
+    "prerequisites": [
+      "8-dataframe",
+      "8-groupby"
+    ],
+    "videoId": "OlsRyy-au0E",
+    "practice": "Rewrite one pandas group-by analysis in Polars using a lazy scan of a Parquet file, and compare the run times.",
+    "projectId": "taxi-analytics"
+  },
+  "30-parquet": {
+    "summary": "Parquet stores data by column with compression and per-column statistics, so a query reads only the columns and row groups it needs.",
+    "why": "Columnar files are the standard format for analytics and data lakes, and are usually much smaller and faster to query than CSV.",
+    "prerequisites": [
+      "30-data-lakes",
+      "8-csv-loading"
+    ],
+    "videoId": "5NA57Pfpdr4",
+    "practice": "Save the same table as CSV and as Parquet, compare the file sizes, and time reading two columns from each.",
+    "projectId": "taxi-analytics"
+  },
+  "30-duckdb": {
+    "summary": "DuckDB is an in-process analytical SQL database that queries CSV files, Parquet files, and DataFrames directly on a laptop.",
+    "why": "It handles tens of millions of rows with plain SQL and no server, which covers much everyday analytics.",
+    "prerequisites": [
+      "9-group-by",
+      "30-parquet"
+    ],
+    "videoId": "ZX5FdqzGT1E",
+    "practice": "Query a month of NYC taxi trips in Parquet with DuckDB and compute the average fare by hour of day.",
+    "projectId": "taxi-analytics"
+  },
+  "30-orchestration": {
+    "summary": "An orchestrator such as Airflow runs pipeline tasks on a schedule in dependency order, with retries, alerts, and a history of runs.",
+    "why": "Production pipelines have to run reliably every day without someone starting scripts by hand.",
+    "prerequisites": [
+      "30-pipelines",
+      "30-batch-processing"
+    ],
+    "videoId": "P6gsMOoXFLU",
+    "practice": "Write a three-task DAG that downloads, cleans, and summarizes a daily file, and make the cleaning task retry on failure.",
+    "projectId": "taxi-analytics"
+  },
+  "30-dbt": {
+    "summary": "dbt turns SQL SELECT statements into tested, documented, version-controlled data models that are built inside the warehouse.",
+    "why": "It brings tests, code review, and lineage to the SQL behind dashboards and models.",
+    "prerequisites": [
+      "30-elt",
+      "9-cte",
+      "3-git"
+    ],
+    "videoId": "8FZZivIfJVo",
+    "practice": "Build two dbt models over a sample dataset and add not-null and unique tests to their keys.",
+    "projectId": "taxi-analytics"
+  },
+  "30-data-quality": {
+    "summary": "Data quality checks assert expectations about incoming data, such as allowed ranges, uniqueness, and freshness, and stop the pipeline when one fails.",
+    "why": "Catching bad data at ingestion is far cheaper than debugging a model or dashboard that quietly used it.",
+    "prerequisites": [
+      "30-pipelines",
+      "10-invalid-values"
+    ],
+    "videoId": "7UQ91Ib7PtU",
+    "practice": "Write five checks for a sales table, feed it deliberately broken rows, and confirm each check fails for the right reason.",
+    "projectId": "taxi-analytics"
   }
 }

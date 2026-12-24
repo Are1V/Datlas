@@ -229,5 +229,117 @@
     "provider": "D2L authors",
     "url": "https://d2l.ai/",
     "type": "Book"
+  },
+  {
+    "id": "hf-diffusion",
+    "title": "Diffusion Models Course",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/diffusion-course",
+    "type": "Course"
+  },
+  {
+    "id": "mit-diffusion",
+    "title": "6.S184: Flow Matching and Diffusion Models",
+    "provider": "MIT",
+    "url": "https://diffusion.csail.mit.edu/",
+    "type": "Course"
+  },
+  {
+    "id": "clip",
+    "title": "CLIP: Contrastive Language-Image Pretraining",
+    "provider": "OpenAI",
+    "url": "https://github.com/openai/CLIP",
+    "type": "Paper"
+  },
+  {
+    "id": "hf-audio",
+    "title": "Audio Course",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/audio-course",
+    "type": "Course"
+  },
+  {
+    "id": "sutton-barto",
+    "title": "Reinforcement Learning: An Introduction",
+    "provider": "Sutton and Barto",
+    "url": "http://incompleteideas.net/book/the-book-2nd.html",
+    "type": "Book"
+  },
+  {
+    "id": "spinning-up",
+    "title": "Spinning Up in Deep RL",
+    "provider": "OpenAI",
+    "url": "https://spinningup.openai.com/",
+    "type": "Course"
+  },
+  {
+    "id": "hf-deep-rl",
+    "title": "Deep Reinforcement Learning Course",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/deep-rl-course",
+    "type": "Course"
+  },
+  {
+    "id": "gymnasium",
+    "title": "Gymnasium documentation",
+    "provider": "Farama Foundation",
+    "url": "https://gymnasium.farama.org/",
+    "type": "Documentation"
+  },
+  {
+    "id": "anthropic-agents",
+    "title": "Building effective agents",
+    "provider": "Anthropic",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "type": "Documentation"
+  },
+  {
+    "id": "hf-agents",
+    "title": "AI Agents Course",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/agents-course",
+    "type": "Course"
+  },
+  {
+    "id": "mcp",
+    "title": "Model Context Protocol documentation",
+    "provider": "Model Context Protocol",
+    "url": "https://modelcontextprotocol.io/",
+    "type": "Documentation"
+  },
+  {
+    "id": "hf-llm-course",
+    "title": "LLM Course",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/llm-course",
+    "type": "Course"
+  },
+  {
+    "id": "vllm",
+    "title": "vLLM documentation",
+    "provider": "vLLM",
+    "url": "https://docs.vllm.ai/",
+    "type": "Documentation"
+  },
+  {
+    "id": "polars",
+    "title": "Polars user guide",
+    "provider": "Polars",
+    "url": "https://docs.pola.rs/",
+    "type": "Documentation"
+  },
+  {
+    "id": "duckdb",
+    "title": "DuckDB documentation",
+    "provider": "DuckDB Foundation",
+    "url": "https://duckdb.org/docs/",
+    "type": "Documentation"
+  },
+  {
+    "id": "dbt",
+    "title": "dbt Developer Hub",
+    "provider": "dbt Labs",
+    "url": "https://docs.getdbt.com/",
+    "type": "Documentation"
   }
 ]

@@ -1227,7 +1227,8 @@
     "exercise": "Load sales and customers, validate the merge cardinality, compute monthly revenue by segment, and compare vectorized versus row-wise operations.",
     "resourceIds": [
       "pandas",
-      "numpy"
+      "numpy",
+      "polars"
     ],
     "level": "beginner",
     "prerequisites": [
@@ -1392,6 +1393,11 @@
       {
         "id": "8-pandas-indexing",
         "title": "Pandas indexing",
+        "kind": "core"
+      },
+      {
+        "id": "8-polars",
+        "title": "Polars",
         "kind": "core"
       }
     ]
@@ -3514,7 +3520,9 @@
     "mistake": "A successful job can still produce incorrect data. Monitor freshness, volume, schema changes, and key constraints.",
     "exercise": "Create an incremental ingestion pipeline with a watermark, deduplication, validation, and a documented backfill procedure.",
     "resourceIds": [
-      "spark"
+      "spark",
+      "duckdb",
+      "dbt"
     ],
     "level": "advanced",
     "prerequisites": [
@@ -3581,6 +3589,31 @@
         "id": "30-spark-basics",
         "title": "Spark basics",
         "kind": "advanced"
+      },
+      {
+        "id": "30-parquet",
+        "title": "Columnar storage and Parquet",
+        "kind": "core"
+      },
+      {
+        "id": "30-duckdb",
+        "title": "DuckDB",
+        "kind": "core"
+      },
+      {
+        "id": "30-orchestration",
+        "title": "Workflow orchestration with Airflow",
+        "kind": "core"
+      },
+      {
+        "id": "30-dbt",
+        "title": "dbt and analytics engineering",
+        "kind": "core"
+      },
+      {
+        "id": "30-data-quality",
+        "title": "Data quality checks",
+        "kind": "core"
       }
     ]
   },
@@ -4043,7 +4076,9 @@
     "mistake": "A fluent answer is not proof. Evaluate the full system against realistic tasks, sources, latency, cost, and failure cases.",
     "exercise": "Build a small retrieval-augmented assistant over a trusted document set and evaluate answer quality, citations, latency, and abstention.",
     "resourceIds": [
-      "huggingface"
+      "huggingface",
+      "hf-llm-course",
+      "vllm"
     ],
     "level": "advanced",
     "prerequisites": [
@@ -4051,26 +4086,435 @@
       24
     ],
     "topics": [
-      { "id": "37-language-modeling", "title": "Language modeling", "kind": "core" },
-      { "id": "37-next-token-prediction", "title": "Next-token prediction", "kind": "core" },
-      { "id": "37-llm-tokenization", "title": "Subword tokenization", "kind": "core" },
-      { "id": "37-positional-encoding", "title": "Positional encoding", "kind": "advanced" },
-      { "id": "37-self-attention", "title": "Self-attention", "kind": "core" },
-      { "id": "37-multi-head-attention", "title": "Multi-head attention", "kind": "advanced" },
-      { "id": "37-transformer-blocks", "title": "Transformer blocks", "kind": "core" },
-      { "id": "37-pretraining", "title": "Pretraining", "kind": "core" },
-      { "id": "37-context-windows", "title": "Context windows", "kind": "core" },
-      { "id": "37-instruction-tuning", "title": "Instruction tuning", "kind": "core" },
-      { "id": "37-lora", "title": "PEFT and LoRA", "kind": "advanced" },
-      { "id": "37-prompt-design", "title": "Prompt design", "kind": "core" },
-      { "id": "37-structured-output", "title": "Structured output", "kind": "core" },
-      { "id": "37-embeddings-search", "title": "Embeddings and semantic search", "kind": "core" },
-      { "id": "37-vector-databases", "title": "Vector databases", "kind": "advanced" },
-      { "id": "37-rag", "title": "Retrieval-augmented generation", "kind": "core" },
-      { "id": "37-llm-evaluation", "title": "LLM evaluation", "kind": "core" },
-      { "id": "37-hallucinations", "title": "Hallucinations and grounding", "kind": "core" },
-      { "id": "37-quantization", "title": "Quantization", "kind": "advanced" },
-      { "id": "37-inference-serving", "title": "Inference and serving", "kind": "core" }
+      {
+        "id": "37-language-modeling",
+        "title": "Language modeling",
+        "kind": "core"
+      },
+      {
+        "id": "37-next-token-prediction",
+        "title": "Next-token prediction",
+        "kind": "core"
+      },
+      {
+        "id": "37-llm-tokenization",
+        "title": "Subword tokenization",
+        "kind": "core"
+      },
+      {
+        "id": "37-positional-encoding",
+        "title": "Positional encoding",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-self-attention",
+        "title": "Self-attention",
+        "kind": "core"
+      },
+      {
+        "id": "37-multi-head-attention",
+        "title": "Multi-head attention",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-transformer-blocks",
+        "title": "Transformer blocks",
+        "kind": "core"
+      },
+      {
+        "id": "37-mixture-of-experts",
+        "title": "Mixture of experts",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-pretraining",
+        "title": "Pretraining",
+        "kind": "core"
+      },
+      {
+        "id": "37-context-windows",
+        "title": "Context windows",
+        "kind": "core"
+      },
+      {
+        "id": "37-instruction-tuning",
+        "title": "Instruction tuning",
+        "kind": "core"
+      },
+      {
+        "id": "37-lora",
+        "title": "PEFT and LoRA",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-prompt-design",
+        "title": "Prompt design",
+        "kind": "core"
+      },
+      {
+        "id": "37-structured-output",
+        "title": "Structured output",
+        "kind": "core"
+      },
+      {
+        "id": "37-embeddings-search",
+        "title": "Embeddings and semantic search",
+        "kind": "core"
+      },
+      {
+        "id": "37-vector-databases",
+        "title": "Vector databases",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-rag",
+        "title": "Retrieval-augmented generation",
+        "kind": "core"
+      },
+      {
+        "id": "37-llm-evaluation",
+        "title": "LLM evaluation",
+        "kind": "core"
+      },
+      {
+        "id": "37-llm-as-judge",
+        "title": "LLM-as-a-judge",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-hallucinations",
+        "title": "Hallucinations and grounding",
+        "kind": "core"
+      },
+      {
+        "id": "37-quantization",
+        "title": "Quantization",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-distillation",
+        "title": "Knowledge distillation",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-kv-cache",
+        "title": "KV cache",
+        "kind": "advanced"
+      },
+      {
+        "id": "37-inference-serving",
+        "title": "Inference and serving",
+        "kind": "core"
+      },
+      {
+        "id": "37-reasoning-models",
+        "title": "Reasoning models and test-time compute",
+        "kind": "core"
+      }
+    ]
+  },
+  {
+    "id": "generative-models",
+    "number": 38,
+    "title": "Generative models",
+    "subtitle": "Learn to create new data",
+    "description": "Learn how models generate new images and data: autoencoders compress, variational autoencoders learn a smooth latent space, GANs train a generator against a critic, and diffusion and flow-matching models learn to turn noise into samples step by step.",
+    "intuition": "A generative model learns the distribution of its training data well enough to draw new samples from it. Diffusion models do this by learning to undo a gradual noising process, one small denoising step at a time.",
+    "mistake": "Judging a generator by a handful of attractive samples. Check diversity, near-copies of training images, and failure cases across many samples before claiming quality.",
+    "exercise": "Train a small diffusion model on Fashion-MNIST, sample image grids at several step counts, and compare their quality and diversity with an autoencoder's reconstructions.",
+    "resourceIds": [
+      "hf-diffusion",
+      "mit-diffusion",
+      "d2l"
+    ],
+    "level": "advanced",
+    "prerequisites": [
+      5,
+      6,
+      23,
+      25
+    ],
+    "topics": [
+      {
+        "id": "38-generative-vs-discriminative",
+        "title": "Generative vs discriminative models",
+        "kind": "core"
+      },
+      {
+        "id": "38-autoencoders",
+        "title": "Autoencoders",
+        "kind": "core"
+      },
+      {
+        "id": "38-variational-autoencoders",
+        "title": "Variational autoencoders",
+        "kind": "core"
+      },
+      {
+        "id": "38-gans",
+        "title": "Generative adversarial networks",
+        "kind": "core"
+      },
+      {
+        "id": "38-diffusion-models",
+        "title": "Diffusion models",
+        "kind": "core"
+      },
+      {
+        "id": "38-ddpm",
+        "title": "Forward noising and denoising (DDPM)",
+        "kind": "advanced"
+      },
+      {
+        "id": "38-latent-diffusion",
+        "title": "Latent diffusion and Stable Diffusion",
+        "kind": "core"
+      },
+      {
+        "id": "38-classifier-free-guidance",
+        "title": "Classifier-free guidance",
+        "kind": "advanced"
+      },
+      {
+        "id": "38-flow-matching",
+        "title": "Flow matching",
+        "kind": "advanced"
+      }
+    ]
+  },
+  {
+    "id": "multimodal-ai",
+    "number": 39,
+    "title": "Multimodal AI",
+    "subtitle": "Connect text, images, and audio",
+    "description": "Learn how models connect text, images, and audio: contrastive models such as CLIP share one embedding space, vision-language models answer questions about images, and speech models turn audio into text and back.",
+    "intuition": "Map different kinds of input into a shared representation. Once an image and its caption land near each other, search, classification, and generation can work across modalities.",
+    "mistake": "Assuming a model that describes an image fluently actually looked at the details. Test counting, small text, spatial relations, and unusual images, where vision-language models often fail.",
+    "exercise": "Build a text-to-image search over Flickr8k with CLIP embeddings and measure recall@5 on held-out captions.",
+    "resourceIds": [
+      "clip",
+      "hf-audio",
+      "huggingface"
+    ],
+    "level": "advanced",
+    "prerequisites": [
+      24,
+      25,
+      37
+    ],
+    "topics": [
+      {
+        "id": "39-multimodal-basics",
+        "title": "What multimodal models are",
+        "kind": "core"
+      },
+      {
+        "id": "39-clip",
+        "title": "Contrastive learning and CLIP",
+        "kind": "core"
+      },
+      {
+        "id": "39-zero-shot-classification",
+        "title": "Zero-shot image classification",
+        "kind": "core"
+      },
+      {
+        "id": "39-vision-language-models",
+        "title": "Vision-language models",
+        "kind": "core"
+      },
+      {
+        "id": "39-multimodal-rag",
+        "title": "Multimodal retrieval and RAG",
+        "kind": "advanced"
+      },
+      {
+        "id": "39-audio-features",
+        "title": "Audio as data: spectrograms",
+        "kind": "core"
+      },
+      {
+        "id": "39-speech-recognition",
+        "title": "Speech recognition with Whisper",
+        "kind": "core"
+      },
+      {
+        "id": "39-text-to-speech",
+        "title": "Text-to-speech",
+        "kind": "advanced"
+      }
+    ]
+  },
+  {
+    "id": "reinforcement-learning",
+    "number": 40,
+    "title": "Reinforcement learning",
+    "subtitle": "Learn from rewards",
+    "description": "Learn how agents improve by trial and error: describe problems as Markov decision processes, estimate value with the Bellman equation, learn with Q-learning and policy gradients, and see how the same ideas fine-tune language models through RLHF, DPO, and GRPO.",
+    "intuition": "An agent acts, the environment answers with a new state and a reward, and learning shifts the policy toward actions that lead to a higher long-term return, not just a higher immediate reward.",
+    "mistake": "Trusting a single training run. Reinforcement learning results vary a lot between random seeds and with reward design, so report several seeds and watch for agents exploiting loopholes in the reward.",
+    "exercise": "Solve FrozenLake with tabular Q-learning, then train PPO on LunarLander with Stable-Baselines3 and plot the mean return over five seeds.",
+    "resourceIds": [
+      "sutton-barto",
+      "spinning-up",
+      "hf-deep-rl",
+      "gymnasium"
+    ],
+    "level": "advanced",
+    "prerequisites": [
+      5,
+      6,
+      23
+    ],
+    "topics": [
+      {
+        "id": "40-rl-basics",
+        "title": "Agents, environments, and rewards",
+        "kind": "core"
+      },
+      {
+        "id": "40-multi-armed-bandits",
+        "title": "Multi-armed bandits",
+        "kind": "core"
+      },
+      {
+        "id": "40-exploration-exploitation",
+        "title": "Exploration vs exploitation",
+        "kind": "core"
+      },
+      {
+        "id": "40-markov-decision-processes",
+        "title": "Markov decision processes",
+        "kind": "core"
+      },
+      {
+        "id": "40-bellman-equation",
+        "title": "Value functions and the Bellman equation",
+        "kind": "core"
+      },
+      {
+        "id": "40-q-learning",
+        "title": "Q-learning",
+        "kind": "core"
+      },
+      {
+        "id": "40-deep-q-networks",
+        "title": "Deep Q-networks",
+        "kind": "advanced"
+      },
+      {
+        "id": "40-policy-gradients",
+        "title": "Policy gradients",
+        "kind": "core"
+      },
+      {
+        "id": "40-actor-critic",
+        "title": "Actor-critic methods",
+        "kind": "advanced"
+      },
+      {
+        "id": "40-ppo",
+        "title": "Proximal policy optimization (PPO)",
+        "kind": "core"
+      },
+      {
+        "id": "40-rlhf",
+        "title": "Reinforcement learning from human feedback (RLHF)",
+        "kind": "core"
+      },
+      {
+        "id": "40-dpo",
+        "title": "Direct preference optimization (DPO)",
+        "kind": "advanced"
+      },
+      {
+        "id": "40-grpo",
+        "title": "GRPO and reinforcement learning for reasoning",
+        "kind": "advanced"
+      },
+      {
+        "id": "40-gymnasium",
+        "title": "Environments with Gymnasium",
+        "kind": "core"
+      }
+    ]
+  },
+  {
+    "id": "ai-agents",
+    "number": 41,
+    "title": "AI agents",
+    "subtitle": "Let models act with tools",
+    "description": "Learn how language models become agents: call tools, reason and act in a loop, connect to data through the Model Context Protocol, manage context, coordinate several agents, and evaluate and secure them before they touch real systems.",
+    "intuition": "An agent is a model in a loop: it reads the goal and its context, chooses a tool call or a final answer, observes the result, and repeats until the task is done or a limit is reached.",
+    "mistake": "Reaching for a multi-agent framework first. Start with one model, a few well-described tools, and clear stopping rules, and add complexity only when evaluations show you need it.",
+    "exercise": "Build an agent with two tools, search and a calculator, that answers HotpotQA questions, and compare its accuracy, steps per answer, and cost with a no-tools baseline.",
+    "resourceIds": [
+      "anthropic-agents",
+      "hf-agents",
+      "mcp"
+    ],
+    "level": "advanced",
+    "prerequisites": [
+      2,
+      31,
+      37
+    ],
+    "topics": [
+      {
+        "id": "41-what-are-agents",
+        "title": "What an AI agent is",
+        "kind": "core"
+      },
+      {
+        "id": "41-tool-calling",
+        "title": "Tool and function calling",
+        "kind": "core"
+      },
+      {
+        "id": "41-react-loop",
+        "title": "Reasoning and acting (ReAct)",
+        "kind": "core"
+      },
+      {
+        "id": "41-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "kind": "core"
+      },
+      {
+        "id": "41-context-engineering",
+        "title": "Context engineering and memory",
+        "kind": "core"
+      },
+      {
+        "id": "41-planning",
+        "title": "Planning and task decomposition",
+        "kind": "advanced"
+      },
+      {
+        "id": "41-multi-agent-systems",
+        "title": "Multi-agent systems",
+        "kind": "advanced"
+      },
+      {
+        "id": "41-agent-frameworks",
+        "title": "Agent frameworks",
+        "kind": "advanced"
+      },
+      {
+        "id": "41-coding-agents",
+        "title": "Coding agents and agent harnesses",
+        "kind": "advanced"
+      },
+      {
+        "id": "41-agent-evaluation",
+        "title": "Evaluating agents",
+        "kind": "core"
+      },
+      {
+        "id": "41-prompt-injection",
+        "title": "Prompt injection and agent security",
+        "kind": "core"
+      }
     ]
   }
 ]

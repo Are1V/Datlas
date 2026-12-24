@@ -2,12 +2,12 @@
 
 **The open roadmap to Data Science.**
 
-Datlas maps a path from Python fundamentals to machine learning, deep learning, computer vision, and LLM systems:
+Datlas maps a path from Python fundamentals to machine learning, deep learning, LLMs, generative models, reinforcement learning, and AI agents:
 
-- **38 chapters, 676 topics**, each with a hand-picked video, why it matters, a practice task, and what to learn first
-- **19 in-depth guides** with the intuition, the math, a worked example, code, common mistakes, and exercises
-- **23 projects** on real datasets from Kaggle, GitHub, UCI, OpenML, and Hugging Face, each with a brief and a way to judge the result
-- **30 interview questions** with model answers, **12 cheat sheets**, and a list of free references
+- **42 chapters, 729 topics**, each with a hand-picked video, why it matters, a practice task, and what to learn first
+- **23 in-depth guides** with the intuition, the math, a worked example, code, common mistakes, and exercises
+- **29 projects** on real datasets and environments from Kaggle, GitHub, UCI, OpenML, Hugging Face, and Gymnasium, each with a brief and a way to judge the result
+- **40 interview questions** with model answers, **14 cheat sheets**, and a list of free references
 
 Progress stays in your browser: opening a lesson marks it done, and you can tick topics on or off yourself. Search covers everything and matches every word you type, in any order.
 
